@@ -32,9 +32,9 @@
 
         h1, h2, h3, h4 { color: var(--text-black); }
         
-        /* --- HEADER & BACK BUTTON (DIKEMASKINI) --- */
+        /* --- HEADER & BACK BUTTON (IKON DITUKAR KEPADA LEBIH NIPIS) --- */
         .header { display: flex; align-items: center; padding: 25px 20px 10px; font-size: 18px; font-weight: 700; position: relative; }
-        .back-btn { font-size: 24px; cursor: pointer; position: absolute; left: 20px; color: #000; } /* Ikon lebih nipis & tajam */
+        .back-btn { font-size: 24px; cursor: pointer; position: absolute; left: 20px; color: #000; font-weight: normal; }
         .header-title { width: 100%; text-align: center; }
 
         input[type="text"], input[type="password"], input[type="email"] { width: 100%; padding: 15px; border: none; border-radius: 15px; background: var(--mint); font-size: 14px; font-weight: 500; color: var(--text-black); outline: none; margin-bottom: 15px; }
@@ -46,7 +46,7 @@
         .btn-red { background: var(--red-btn); color: white; }
 
         /* =========================================
-           --- KHAS UNTUK SKRIN LOGIN --- 
+           --- KHAS UNTUK SKRIN LOGIN (GAMBAR ANDA KALI INI) --- 
            ========================================= */
         #screen-login { 
             justify-content: flex-start; 
@@ -81,7 +81,7 @@
             border-top-left-radius: 20px;
         }
         
-        /* --- GAMBAR ANDA TETAP DISINI --- */
+        /* --- GAMBAR ANDA (TIADA GAMBAR INTERNET) --- */
         .login-image {
             position: absolute;
             top: 20px;
@@ -89,8 +89,8 @@
             width: 100%;
             height: 240px;
             
-            background: url('roommate.jpg') center/cover no-repeat, 
-                        url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=800&auto=format&fit=crop') center/cover no-repeat;
+            /* HANYA GUNA FAIL INI SAHAJA */
+            background: url('roommate.jpg') center/cover no-repeat;
             
             background-color: #c4f3e5; 
             border-top-right-radius: 40px;
@@ -272,7 +272,7 @@
         .history-btn-row { display: flex; gap: 15px; }
         .history-btn-row button { flex: 1; background: white; border: 1px solid; padding: 10px; border-radius: 20px; font-weight: 500; cursor: pointer; }
         
-        /* CHORE DETAIL (UPDATE REMINDER) */
+        /* CHORE DETAIL */
         .detail-top { display: flex; align-items: center; gap: 15px; padding: 0 20px; margin-bottom: 30px; }
         .detail-icon { font-size: 40px; }
         .detail-info h3 { font-size: 16px; font-weight: 700; }
@@ -355,7 +355,7 @@
         <div id="screen-login" class="screen active">
             <div class="login-illustration-wrapper">
                 <div class="login-bg-mint"></div>
-                <div class="login-image"></div>
+                <div class="login-image"></div> <!-- Ini gambar roommate.jpg anda -->
             </div>
 
             <div class="login-title-custom">
@@ -456,7 +456,7 @@
         <!-- 3: CHORES -->
         <div id="screen-chores" class="screen">
             <div class="header">
-                <!-- Menggunakan fa-angle-left untuk rupa yang lebih nipis dan tajam -->
+                <!-- MENGGUNAKAN fa-angle-left (IKON LEBIH NIPIS & TAJAM) -->
                 <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Chores</div>
                 <i class="fa-solid fa-plus" style="position:absolute; right:20px; cursor:pointer;" onclick="document.getElementById('new-chore-input').focus()"></i>
@@ -674,7 +674,7 @@
             </div>
         </div>
 
-        <!-- 7: CHORE DETAIL (DAH DIBETULKAN) -->
+        <!-- 7: CHORE DETAIL -->
         <div id="screen-detail" class="screen">
             <div class="header">
                 <i class="fa-solid fa-angle-left back-btn" onclick="nav('history')"></i>
@@ -696,10 +696,10 @@
             </div>
 
             <div class="reminder-row">
-                <!-- Butang Reminder yang berfungsi -->
+                <!-- Butang Reminder berfungsi -->
                 <div class="reminder-btn" id="btn-set-reminder" onclick="toggleReminder(this)">Set Reminder</div>
                 <div class="reminder-btn" id="btn-reminder-time" style="display:flex; justify-content:space-between; align-items:center;" onclick="changeReminderTime(this)">
-                    <span>One day before</span> <i class="fa-solid fa-angle-right" style="font-size:10px;"></i>
+                    <span>One day before</span> <i class="fa-solid fa-angle-right" style="font-size:12px;"></i>
                 </div>
             </div>
 
