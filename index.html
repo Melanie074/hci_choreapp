@@ -45,7 +45,7 @@
         .btn-red { background: var(--red-btn); color: white; }
 
         /* =========================================
-           --- KHAS UNTUK SKRIN LOGIN (100% IKUT GAMBAR) --- 
+           --- KHAS UNTUK SKRIN LOGIN --- 
            ========================================= */
         #screen-login { 
             justify-content: flex-start; 
@@ -53,7 +53,6 @@
             background-color: #ffffff; 
         }
         
-        /* Ilustrasi Gambar Atas */
         .login-illustration-wrapper {
             width: 100%;
             height: 280px;
@@ -66,7 +65,7 @@
             left: 0;
             width: 100%;
             height: 240px;
-            background-color: #bdf3e6; /* Warna Mint Cair */
+            background-color: #bdf3e6;
             border-top-right-radius: 40px;
             border-bottom-right-radius: 40px;
         }
@@ -81,20 +80,25 @@
             border-top-left-radius: 20px;
         }
         
-        /* --- BAHAGIAN GAMBAR (GUNA LINK YANG ANDA BAGI) --- */
+        /* --- BAHAGIAN GAMBAR --- */
         .login-image {
             position: absolute;
             top: 20px;
             left: 0;
             width: 100%;
             height: 240px;
-            background: url('https://as1.ftcdn.net/v2/jpg/04/11/58/72/1000_F_411587201_neT6Eo2K2kxCQgSkWHEzNrLHekH9DSHq.jpg') center/cover no-repeat;
+            
+            /* 1. Dia akan cari fail roommate.jpg dalam folder anda dulu */
+            /* 2. Kalau tak jumpa, dia guna gambar bunk bed dari Unsplash ni */
+            background: url('roommate.jpg') center/cover no-repeat, 
+                        url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=800&auto=format&fit=crop') center/cover no-repeat;
+            
+            background-color: #c4f3e5; 
             border-top-right-radius: 40px;
             border-bottom-right-radius: 40px;
             box-shadow: -10px 0 0 #bdf3e6; 
         }
 
-        /* Tajuk LOGIN */
         .login-title-custom { 
             text-align: center; 
             font-size: 28px; 
@@ -105,11 +109,10 @@
         .login-title-line { 
             width: 100px; 
             height: 4px; 
-            background: #00e5ff; /* Warna Cyan neon */
+            background: #00e5ff; 
             margin: 8px auto 0; 
         }
 
-        /* Kotak Form Hijau */
         .login-card-custom { 
             background: #bdf3e6; 
             border-radius: 25px; 
@@ -117,7 +120,6 @@
             margin: 0 25px 30px; 
         }
 
-        /* Input Field (Garisan bawah sahaja) */
         .login-input-row { 
             display: flex; 
             align-items: center; 
@@ -145,7 +147,6 @@
             color: #000; 
         }
 
-        /* Forgot Password */
         .forgot-pass-custom { 
             text-align: center; 
             display: block; 
@@ -156,7 +157,6 @@
             cursor: pointer; 
         }
 
-        /* Butang Login Biru Neon */
         .btn-login-neon { 
             display: block; 
             width: 180px; 
@@ -341,7 +341,7 @@
         <div id="screen-login" class="screen active">
             <div class="login-illustration-wrapper">
                 <div class="login-bg-mint"></div>
-                <!-- Gambar dari link yang anda bagi -->
+                <!-- Bahagian Gambar -->
                 <div class="login-image"></div>
             </div>
 
