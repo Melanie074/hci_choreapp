@@ -32,7 +32,7 @@
 
         h1, h2, h3, h4 { color: var(--text-black); }
         
-        /* --- HEADER & BACK BUTTON (IKON DITUKAR KEPADA LEBIH NIPIS) --- */
+        /* --- HEADER & BACK BUTTON --- */
         .header { display: flex; align-items: center; padding: 25px 20px 10px; font-size: 18px; font-weight: 700; position: relative; }
         .back-btn { font-size: 24px; cursor: pointer; position: absolute; left: 20px; color: #000; font-weight: normal; }
         .header-title { width: 100%; text-align: center; }
@@ -46,7 +46,7 @@
         .btn-red { background: var(--red-btn); color: white; }
 
         /* =========================================
-           --- KHAS UNTUK SKRIN LOGIN (GAMBAR ANDA KALI INI) --- 
+           --- SKRIN LOGIN (GAMBAR ANDA KEKAL) --- 
            ========================================= */
         #screen-login { 
             justify-content: flex-start; 
@@ -81,17 +81,13 @@
             border-top-left-radius: 20px;
         }
         
-        /* --- GAMBAR ANDA (TIADA GAMBAR INTERNET) --- */
         .login-image {
             position: absolute;
             top: 20px;
             left: 0;
             width: 100%;
             height: 240px;
-            
-            /* HANYA GUNA FAIL INI SAHAJA */
             background: url('roommate.jpg') center/cover no-repeat;
-            
             background-color: #c4f3e5; 
             border-top-right-radius: 40px;
             border-bottom-right-radius: 40px;
@@ -272,7 +268,6 @@
         .history-btn-row { display: flex; gap: 15px; }
         .history-btn-row button { flex: 1; background: white; border: 1px solid; padding: 10px; border-radius: 20px; font-weight: 500; cursor: pointer; }
         
-        /* CHORE DETAIL */
         .detail-top { display: flex; align-items: center; gap: 15px; padding: 0 20px; margin-bottom: 30px; }
         .detail-icon { font-size: 40px; }
         .detail-info h3 { font-size: 16px; font-weight: 700; }
@@ -355,7 +350,7 @@
         <div id="screen-login" class="screen active">
             <div class="login-illustration-wrapper">
                 <div class="login-bg-mint"></div>
-                <div class="login-image"></div> <!-- Ini gambar roommate.jpg anda -->
+                <div class="login-image"></div>
             </div>
 
             <div class="login-title-custom">
@@ -456,7 +451,6 @@
         <!-- 3: CHORES -->
         <div id="screen-chores" class="screen">
             <div class="header">
-                <!-- MENGGUNAKAN fa-angle-left (IKON LEBIH NIPIS & TAJAM) -->
                 <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Chores</div>
                 <i class="fa-solid fa-plus" style="position:absolute; right:20px; cursor:pointer;" onclick="document.getElementById('new-chore-input').focus()"></i>
@@ -665,10 +659,11 @@
             <div class="history-detail-card">
                 <div class="history-detail-header">Chore detail</div>
                 <div class="history-detail-body">
-                    <h4>Take out rubbish</h4>
+                    <h4 id="history-card-title">Take out rubbish</h4>
                     <div class="history-btn-row">
-                        <button style="border-color: #3b98ff;" onclick="nav('detail')">Edit</button>
-                        <button style="border-color: var(--red-btn);" onclick="alert('Record deleted!'); nav('home');">Delete</button>
+                        <!-- Butang Edit & Delete di History -->
+                        <button style="border-color: #3b98ff;" onclick="editChore(this)">Edit</button>
+                        <button style="border-color: var(--red-btn);" onclick="deleteChore(this)">Delete</button>
                     </div>
                 </div>
             </div>
@@ -684,7 +679,7 @@
             <div class="detail-top">
                 <div class="detail-icon">🧹</div>
                 <div class="detail-info">
-                    <h3>Sweep the floor</h3>
+                    <h3 id="detail-screen-title">Sweep the floor</h3>
                     <p>Due: Tomorrow , 9AM</p>
                 </div>
             </div>
@@ -696,7 +691,6 @@
             </div>
 
             <div class="reminder-row">
-                <!-- Butang Reminder berfungsi -->
                 <div class="reminder-btn" id="btn-set-reminder" onclick="toggleReminder(this)">Set Reminder</div>
                 <div class="reminder-btn" id="btn-reminder-time" style="display:flex; justify-content:space-between; align-items:center;" onclick="changeReminderTime(this)">
                     <span>One day before</span> <i class="fa-solid fa-angle-right" style="font-size:12px;"></i>
@@ -704,8 +698,9 @@
             </div>
 
             <div class="detail-actions">
-                <button class="btn-edit" onclick="alert('Edit mode opened')">Edit</button>
-                <button class="btn-delete" onclick="alert('Chore deleted!'); nav('home');">Delete</button>
+                <!-- Butang Edit & Delete di Detail -->
+                <button class="btn-edit" onclick="editChore(this)">Edit</button>
+                <button class="btn-delete" onclick="deleteChore(this)">Delete</button>
             </div>
         </div>
 
@@ -875,7 +870,6 @@
 
         // --- LOGIK AUTO-ROTATE ---
         let members = ['Jennie', 'Rose', 'Lisa', 'Jisoo'];
-        
         function rotateSchedule() {
             let lastMember = members.pop();
             members.unshift(lastMember);
@@ -943,6 +937,53 @@
                     item.style.display = 'none';
                 }
             });
+        }
+
+        // ==========================================
+        // --- FUNGSI BARU: EDIT DAN DELETE ---
+        // ==========================================
+
+        // Fungsi untuk Edit Tugasan
+        function editChore(button) {
+            // Cari elemen tajuk (title) yang berkaitan dengan butang yang ditekan
+            let titleElement;
+            if (button.closest('.history-detail-card')) {
+                // Jika dalam History card
+                titleElement = button.closest('.history-detail-card').querySelector('h4');
+            } else {
+                // Jika dalam Chore Detail screen
+                titleElement = document.querySelector('.detail-info h3');
+            }
+
+            let currentTitle = titleElement.innerText;
+            let newTitle = prompt("Edit Chore Title:", currentTitle);
+            
+            // Jika pengguna taip nama baru dan tekan OK
+            if (newTitle !== null && newTitle.trim() !== "") {
+                titleElement.innerText = newTitle;
+                alert("Chore updated successfully!");
+            }
+        }
+
+        // Fungsi untuk Delete Tugasan
+        function deleteChore(button) {
+            let confirmDelete = confirm("Are you sure you want to delete this chore?");
+            
+            if (confirmDelete) {
+                // Jika butang Delete di skrin Detail, kita pergi balik ke History
+                if (button.closest('.detail-actions')) {
+                    alert("Chore deleted successfully!");
+                    nav('history'); 
+                } 
+                // Jika butang Delete di dalam History card, kita sembunyikan item pertama dalam senarai history
+                else if (button.closest('.history-detail-card')) {
+                    let historyList = document.getElementById('history-list');
+                    if (historyList.firstElementChild) {
+                        historyList.firstElementChild.remove(); // Buang item pertama dari senarai
+                    }
+                    alert("Record deleted successfully!");
+                }
+            }
         }
     </script>
 </body>
