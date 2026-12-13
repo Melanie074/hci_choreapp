@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Chore App - HCI Assignment</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -44,15 +44,138 @@
         .btn-green { background: var(--green-btn); color: white; }
         .btn-red { background: var(--red-btn); color: white; }
 
-        /* LOGIN */
-        #screen-login { justify-content: flex-start; padding-top: 50px; }
-        .login-illustration { width: 100%; height: 220px; background: url('https://img.freepik.com/free-vector/dorm-room-interior-with-bunk-bed_1441-2104.jpg?w=740') center/cover no-repeat; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; margin-bottom: 30px; }
-        .login-title { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 30px; }
-        .login-title::after { content: ''; display: block; width: 60px; height: 3px; background: #00d2d3; margin: 10px auto 0; }
-        .login-form { padding: 0 30px; }
-        .input-group { position: relative; }
-        .input-group i { position: absolute; right: 20px; top: 18px; font-size: 18px; }
-        .forgot-pass { text-align: center; display: block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--text-black); cursor: pointer; }
+        /* =========================================
+           --- KHAS UNTUK SKRIN LOGIN (100% IKUT GAMBAR) --- 
+           ========================================= */
+        #screen-login { 
+            justify-content: flex-start; 
+            padding-top: 0; 
+            background-color: #ffffff; 
+        }
+        
+        /* Ilustrasi Gambar Atas */
+        .login-illustration-wrapper {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .login-bg-mint {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 240px;
+            background-color: #bdf3e6; /* Warna Mint Cair */
+            border-top-right-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+        .login-bg-mint::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            width: 60px;
+            height: 40px;
+            background-color: #bdf3e6;
+            border-top-left-radius: 20px;
+        }
+        .login-image {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 240px;
+            /* Guna gambar bilik asrama */
+            background: url('https://img.freepik.com/free-vector/dorm-room-interior-with-bunk-bed_1441-2104.jpg?w=740') center/cover no-repeat;
+            border-top-right-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: -10px 0 0 #bdf3e6; /* Memberi effect border mint di kiri */
+        }
+
+        /* Tajuk LOGIN */
+        .login-title-custom { 
+            text-align: center; 
+            font-size: 28px; 
+            font-weight: 800; 
+            margin-bottom: 25px; 
+            color: #000;
+        }
+        .login-title-line { 
+            width: 100px; 
+            height: 4px; 
+            background: #00e5ff; /* Warna Cyan neon */
+            margin: 8px auto 0; 
+        }
+
+        /* Kotak Form Hijau */
+        .login-card-custom { 
+            background: #bdf3e6; 
+            border-radius: 25px; 
+            padding: 30px 25px; 
+            margin: 0 25px 30px; 
+        }
+
+        /* Input Field (Garisan bawah sahaja) */
+        .login-input-row { 
+            display: flex; 
+            align-items: center; 
+            border-bottom: 2px solid #000; 
+            padding-bottom: 8px; 
+            margin-bottom: 30px; 
+        }
+        .login-input-row input { 
+            background: transparent; 
+            border: none; 
+            padding: 0; 
+            margin: 0; 
+            font-size: 15px; 
+            font-weight: 700; 
+            color: #555; 
+            flex: 1;
+            outline: none;
+        }
+        .login-input-row input::placeholder { 
+            color: #6b8a7e; /* Warna kelabu kehijauan */
+            font-weight: 700;
+        }
+        .login-input-row i { 
+            font-size: 22px; 
+            color: #000; 
+        }
+
+        /* Forgot Password */
+        .forgot-pass-custom { 
+            text-align: center; 
+            display: block; 
+            font-size: 14px; 
+            font-weight: 700; 
+            color: #000; 
+            margin-top: 10px; 
+            cursor: pointer; 
+        }
+
+        /* Butang Login Biru Neon */
+        .btn-login-neon { 
+            display: block; 
+            width: 180px; 
+            margin: 0 auto; 
+            background: #00e5ff; 
+            border: 2px solid #000; 
+            border-radius: 30px; 
+            padding: 12px; 
+            font-size: 18px; 
+            font-weight: 700; 
+            text-align: center; 
+            cursor: pointer; 
+            color: #000;
+            transition: 0.2s;
+        }
+        .btn-login-neon:hover { background: #00d0e6; }
+
+        /* =========================================
+           --- SKRIN LAIN --- 
+           ========================================= */
 
         /* HOME */
         .home-header { padding: 30px 20px 10px; display: flex; justify-content: space-between; align-items: flex-start; cursor: pointer;}
@@ -101,12 +224,10 @@
         .add-chore-section h3 { font-size: 18px; margin-bottom: 15px; }
         .form-label { font-size: 13px; font-weight: 600; margin-bottom: 5px; display: block; }
         .date-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
-        
         .date-wrapper { position: relative; width: 55%; }
         .date-input { display: flex; align-items: center; background: var(--mint); padding: 12px 15px; border-radius: 15px; font-size: 14px; cursor: pointer; width: 100%; }
         .date-input i { margin-right: 10px; }
         .real-date-picker { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
-        
         .toggle-row { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; width: 40%; }
         .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
         .switch input { opacity: 0; width: 0; height: 0; }
@@ -133,25 +254,18 @@
         .rotate-checkbox input { width: 20px; height: 20px; margin-right: 10px; accent-color: var(--green-btn); }
         .assign-btn-container { padding: 0 20px; margin-top: auto; margin-bottom: 30px; }
 
-        /* --- ROTATION SCHEDULE (FIXED TO MATCH IMAGE) --- */
-        #screen-rotation { background-color: #ffffff; }
+        /* ROTATION */
         .rotation-subtitle { text-align: center; font-weight: 700; font-size: 14px; margin-bottom: 20px; color: #000; }
-        
-        /* Calendar Strip */
         .calendar-strip { margin: 0 20px 30px; border: 2px solid #000; border-radius: 15px; display: flex; justify-content: space-between; padding: 15px 10px; background: #f4fbf4; }
         .day-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
         .day-name { font-size: 10px; font-weight: 700; color: #000; }
         .day-num { font-size: 13px; font-weight: 600; background: #d4f3d4; padding: 6px 10px; border-radius: 6px; color: #000; }
-        
-        /* List */
         .rotation-list { padding: 0 20px; margin-bottom: 40px; }
         .rotate-item { display: flex; align-items: center; margin-bottom: 25px; cursor: pointer; }
         .rotate-icon { font-size: 32px; width: 60px; text-align: center; margin-right: 10px; color: #000; }
         .rotate-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; margin-right: 15px; border: 1px solid #ddd; }
         .rotate-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
         .rotate-info p { font-size: 13px; color: #000; font-weight: 500; }
-        
-        /* Auto Rotate Button */
         .auto-rotate-box { margin: 0 20px 30px; border: 1px solid #000; border-radius: 15px; padding: 20px; display: flex; align-items: center; justify-content: center; gap: 15px; background: #f4fbf4; font-size: 14px; font-weight: 500; cursor: pointer; color: #000; transition: 0.2s; }
         .auto-rotate-box:hover { background: #e2f7e2; }
         .auto-rotate-box i { font-size: 20px; color: #000; }
@@ -244,24 +358,33 @@
             </div>
         </div>
 
-        <!-- 1: LOGIN -->
+        <!-- 1: LOGIN (BARU 100% IKUT GAMBAR) -->
         <div id="screen-login" class="screen active">
-            <div class="login-illustration"></div>
-            <div class="login-title">LOGIN</div>
-            <div class="login-form">
-                <div class="input-group">
+            <div class="login-illustration-wrapper">
+                <div class="login-bg-mint"></div>
+                <div class="login-image"></div>
+            </div>
+
+            <div class="login-title-custom">
+                LOGIN
+                <div class="login-title-line"></div>
+            </div>
+
+            <div class="login-card-custom">
+                <div class="login-input-row">
                     <input type="text" placeholder="USERNAME" value="Lisa">
                     <i class="fa-regular fa-user"></i>
                 </div>
-                <div class="input-group">
+                
+                <div class="login-input-row" style="margin-bottom: 15px;">
                     <input type="password" placeholder="PASSWORD" value="123456">
                     <i class="fa-solid fa-lock"></i>
                 </div>
-                <span class="forgot-pass" onclick="alert('Please contact admin to reset password.')">forgot password?</span>
-                <div style="text-align: center; margin-top: 30px;">
-                    <button class="btn btn-black-border" style="width: 60%;" onclick="nav('home')">LOGIN</button>
-                </div>
+
+                <span class="forgot-pass-custom" onclick="alert('Please contact admin to reset password.')">forgot password?</span>
             </div>
+
+            <button class="btn-login-neon" onclick="nav('home')">LOGIN</button>
         </div>
 
         <!-- 2: HOME -->
@@ -447,7 +570,7 @@
             </div>
         </div>
 
-        <!-- 5: ROTATION (DIKEMASKINI 100% IKUT GAMBAR) -->
+        <!-- 5: ROTATION -->
         <div id="screen-rotation" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
@@ -456,7 +579,6 @@
             
             <div class="rotation-subtitle">Weekly Chore Rotation</div>
 
-            <!-- Kalendar Strip -->
             <div class="calendar-strip">
                 <div class="day-box"><span class="day-name">MON</span><span class="day-num">20</span></div>
                 <div class="day-box"><span class="day-name">TUE</span><span class="day-num">21</span></div>
@@ -467,9 +589,7 @@
                 <div class="day-box"><span class="day-name">SUN</span><span class="day-num">26</span></div>
             </div>
 
-            <!-- Senarai Tugasan (Dinamik) -->
             <div class="rotation-list" id="rotation-list-container">
-                <!-- Item 1 -->
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-trash-can rotate-icon"></i>
                     <img src="https://ui-avatars.com/api/?name=Jennie&background=333&color=fff" class="rotate-avatar" id="avatar-0">
@@ -478,7 +598,6 @@
                         <p id="name-0">Jennie</p>
                     </div>
                 </div>
-                <!-- Item 2 -->
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-broom rotate-icon"></i>
                     <img src="https://ui-avatars.com/api/?name=Rose&background=333&color=fff" class="rotate-avatar" id="avatar-1">
@@ -487,7 +606,6 @@
                         <p id="name-1">Rose</p>
                     </div>
                 </div>
-                <!-- Item 3 -->
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-utensils rotate-icon"></i>
                     <img src="https://ui-avatars.com/api/?name=Lisa&background=333&color=fff" class="rotate-avatar" id="avatar-2">
@@ -498,7 +616,6 @@
                 </div>
             </div>
 
-            <!-- Butang Auto Rotate (Berfungsi) -->
             <div class="auto-rotate-box" onclick="rotateSchedule()">
                 <i class="fa-solid fa-clock-rotate-left"></i>
                 <span>Auto-rotate every week</span>
@@ -765,15 +882,12 @@
         let members = ['Jennie', 'Rose', 'Lisa', 'Jisoo'];
         
         function rotateSchedule() {
-            // Pusingkan senarai (Contoh: Jennie ambil tempat Lisa, dll)
             let lastMember = members.pop();
             members.unshift(lastMember);
 
-            // Kemaskini nama dan avatar di skrin Rotation
             for(let i=0; i<3; i++) {
                 let currentMember = members[i];
                 document.getElementById(`name-${i}`).innerText = currentMember;
-                // Tukar avatar (background warna hitam & huruf putih)
                 document.getElementById(`avatar-${i}`).src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
             }
 
