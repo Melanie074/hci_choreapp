@@ -2,15 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Chore App - HCI Assignment</title>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- GLOBAL STYLES & COLORS (100% Match from Images) --- */
+        /* --- GLOBAL STYLES & COLORS --- */
         :root {
             --mint: #c4f3e5;
             --green-btn: #17b854;
@@ -26,46 +24,30 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: #e5e5e5; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
         
-        body { background-color: #e5e5e5; display: flex; justify-content: center; align-items: center; min-height: 100vh; min-height: 100dvh; }
+        .app-container { width: 100%; max-width: 400px; height: 850px; background: var(--bg-white); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border-radius: 30px; }
         
-        /* App Container (Phone Frame) */
-        .app-container { width: 100%; max-width: 400px; height: 850px; max-height: 100dvh; background: var(--bg-white); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-
-        @media (min-width: 401px) and (min-height: 851px) {
-            .app-container { height: 850px; border-radius: 30px; }
-        }
-        
-        /* Screen Management */
         .screen { display: none; width: 100%; height: 100%; flex-direction: column; position: absolute; top: 0; left: 0; background: var(--bg-white); overflow-y: auto; padding-bottom: 90px; }
         .screen.active { display: flex; }
 
-        /* Typography */
         h1, h2, h3, h4 { color: var(--text-black); }
-        .page-title { text-align: center; font-size: 18px; font-weight: 700; margin: 30px 0 20px; position: relative; }
         
-        /* Header with Back Button */
         .header { display: flex; align-items: center; padding: 25px 20px 10px; font-size: 18px; font-weight: 700; position: relative; }
         .back-btn { font-size: 20px; cursor: pointer; position: absolute; left: 20px; font-weight: normal; }
         .header-title { width: 100%; text-align: center; }
 
-        /* Inputs & Forms */
         input, select { width: 100%; padding: 15px; border: none; border-radius: 15px; background: var(--mint); font-size: 14px; font-weight: 500; color: var(--text-black); outline: none; margin-bottom: 15px; }
         input::placeholder { color: var(--text-gray); }
 
-        /* Buttons */
         .btn { padding: 15px; border: none; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; text-align: center; transition: 0.2s; }
-        button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input:focus-visible { outline: 3px solid #3b98ff; outline-offset: 2px; }
-        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         .btn-black-border { border: 2px solid var(--border-black); background: var(--mint); color: var(--text-black); }
         .btn-green { background: var(--green-btn); color: white; }
         .btn-red { background: var(--red-btn); color: white; }
-        .btn-transparent { background: transparent; border: 1px solid var(--border-black); }
 
-        /* --- SCREEN 1: LOGIN --- */
+        /* --- LOGIN (Image 1) --- */
         #screen-login { justify-content: flex-start; padding-top: 50px; }
-        .login-illustration { width: 100%; height: 220px; background: linear-gradient(135deg, #dffbf3 0%, #75e49b 100%); border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; }
-        .login-illustration::after { content: '🏠'; font-size: 96px; }
+        .login-illustration { width: 100%; height: 220px; background: url('https://img.freepik.com/free-vector/dorm-room-interior-with-bunk-bed_1441-2104.jpg?w=740') center/cover no-repeat; border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; margin-bottom: 30px; }
         .login-title { text-align: center; font-size: 24px; font-weight: 700; margin-bottom: 30px; }
         .login-title::after { content: ''; display: block; width: 60px; height: 3px; background: #00d2d3; margin: 10px auto 0; }
         .login-form { padding: 0 30px; }
@@ -73,11 +55,11 @@
         .input-group i { position: absolute; right: 20px; top: 18px; font-size: 18px; }
         .forgot-pass { text-align: center; display: block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--text-black); cursor: pointer; }
 
-        /* --- SCREEN 2: HOME --- */
-        .home-header { padding: 30px 20px 10px; display: flex; justify-content: space-between; align-items: flex-start; }
+        /* --- HOME (Image 10) --- */
+        .home-header { padding: 30px 20px 10px; display: flex; justify-content: space-between; align-items: flex-start; cursor: pointer;}
         .greeting { font-size: 14px; font-weight: 700; color: #00d2d3; }
         .username { font-family: 'Caveat', cursive; font-size: 36px; line-height: 1; margin-top: 5px; }
-        .bell-icon { font-size: 22px; cursor: pointer; }
+        .bell-icon { font-size: 22px; }
         .household-card { background: var(--mint); border-radius: 20px; margin: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;}
         .house-icon { font-size: 40px; }
         .household-info h3 { font-size: 18px; font-weight: 600; }
@@ -87,10 +69,10 @@
         .progress-bar { width: 100%; height: 10px; background: #000; border-radius: 10px; overflow: hidden; }
         .progress-fill { width: 70%; height: 100%; background: #00d2d3; }
         .upcoming-header { display: flex; justify-content: space-between; padding: 25px 20px 10px; font-weight: 700; font-size: 15px; }
-        .see-all { font-size: 12px; font-weight: 500; color: var(--text-gray); cursor: pointer; border: 0; background: transparent; }
+        .see-all { font-size: 12px; font-weight: 500; color: var(--text-gray); cursor: pointer; }
         
-        /* List Items (Shared) */
-        .list-item { display: flex; align-items: center; padding: 15px 20px; position: relative; }
+        /* --- LIST ITEMS (Shared) --- */
+        .list-item { display: flex; align-items: center; padding: 15px 20px; position: relative; cursor: pointer; }
         .item-icon { font-size: 30px; width: 50px; }
         .item-info { flex: 1; margin-left: 10px; }
         .item-title { font-size: 15px; font-weight: 600; }
@@ -100,13 +82,12 @@
         .status-upcoming { background: var(--cyan-upcoming); color: #006666; }
         .status-weekly { background: var(--blue-weekly); color: white; }
 
-        /* Bottom Navigation */
+        /* --- BOTTOM NAV --- */
         .bottom-nav { position: absolute; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 15px 0 25px; border-top-left-radius: 25px; border-top-right-radius: 25px; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); z-index: 10; }
         .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; font-weight: 600; cursor: pointer; color: #000; }
-        .nav-item { border: 0; background: transparent; padding: 0; }
         .nav-item i { font-size: 20px; margin-bottom: 5px; }
 
-        /* --- SCREEN 3: SIDEBAR MENU --- */
+        /* --- SIDEBAR (Image 11) --- */
         .sidebar-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); display: none; z-index: 20; }
         .sidebar { position: absolute; top: 0; left: -80%; width: 75%; height: 100%; background: var(--mint); z-index: 21; transition: 0.3s; padding: 40px 20px; border-top-right-radius: 30px; border-bottom-right-radius: 30px; }
         .sidebar.open { left: 0; }
@@ -116,17 +97,15 @@
         .sidebar-links { display: flex; flex-direction: column; gap: 25px; font-size: 16px; font-weight: 600; text-align: center; }
         .sidebar-links a { color: var(--text-black); text-decoration: none; cursor: pointer; }
 
-        /* --- SCREEN 4: CHORES & ADD --- */
+        /* --- CHORES & ADD (Image 8) --- */
         .chores-list { padding: 0 20px; }
         .add-chore-section { padding: 20px; }
         .add-chore-section h3 { font-size: 18px; margin-bottom: 15px; }
         .form-label { font-size: 13px; font-weight: 600; margin-bottom: 5px; display: block; }
         .date-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
-        .date-input { display: flex; align-items: center; background: var(--mint); padding: 10px 15px; border-radius: 15px; font-size: 14px; width: 55%; }
+        .date-input { display: flex; align-items: center; background: var(--mint); padding: 10px 15px; border-radius: 15px; font-size: 14px; width: 55%; cursor: pointer;}
         .date-input i { margin-right: 10px; }
-        .date-input input { border: 0; margin: 0; padding: 0; background: transparent; }
         .toggle-row { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; width: 40%; }
-        /* Custom Toggle */
         .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 22px; }
@@ -134,7 +113,7 @@
         input:checked + .slider { background-color: var(--green-btn); }
         input:checked + .slider:before { transform: translateX(18px); }
 
-        /* --- SCREEN 5: ASSIGN CHORES --- */
+        /* --- ASSIGN (Image 3) --- */
         .assign-top { display: flex; justify-content: center; align-items: center; gap: 20px; margin: 20px 0 40px; }
         .assign-icon { font-size: 40px; }
         .assign-oval { background: var(--green-light); padding: 15px 30px; border-radius: 50px; text-align: center; width: 200px; }
@@ -152,20 +131,20 @@
         .rotate-checkbox input { width: 20px; height: 20px; margin-right: 10px; accent-color: var(--green-btn); }
         .assign-btn-container { padding: 0 20px; margin-top: auto; margin-bottom: 30px; }
 
-        /* --- SCREEN 6: ROTATION --- */
+        /* --- ROTATION (Image 2) --- */
         .calendar-strip { margin: 0 20px 30px; border: 2px solid #000; border-radius: 15px; display: flex; justify-content: space-between; padding: 15px 10px; background: #f0fdf4; }
         .day-box { display: flex; flex-direction: column; align-items: center; gap: 5px; }
         .day-name { font-size: 10px; font-weight: 700; }
         .day-num { font-size: 13px; font-weight: 500; background: #dcfce7; padding: 5px 8px; border-radius: 5px; }
         .rotation-list { padding: 0 20px; }
-        .rotate-item { display: flex; align-items: center; margin-bottom: 25px; }
+        .rotate-item { display: flex; align-items: center; margin-bottom: 25px; cursor: pointer; }
         .rotate-icon { font-size: 35px; width: 50px; text-align: center; margin-right: 15px; }
         .rotate-avatar { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; margin-right: 15px; }
         .rotate-info h4 { font-size: 14px; font-weight: 600; }
         .rotate-info p { font-size: 12px; color: var(--text-gray); }
-        .auto-rotate-box { margin: 30px 20px; border: 1px solid #000; border-radius: 15px; padding: 15px; display: flex; align-items: center; justify-content: center; gap: 15px; background: #f0fdf4; font-size: 13px; font-weight: 500; }
+        .auto-rotate-box { margin: 30px 20px; border: 1px solid #000; border-radius: 15px; padding: 15px; display: flex; align-items: center; justify-content: center; gap: 15px; background: #f0fdf4; font-size: 13px; font-weight: 500; cursor: pointer; }
 
-        /* --- SCREEN 7: HISTORY --- */
+        /* --- HISTORY (Image 4) --- */
         .filter-row { display: flex; gap: 10px; padding: 0 20px; margin-bottom: 20px; }
         .filter-btn { padding: 8px 20px; border-radius: 20px; border: 1px solid #000; background: white; font-size: 13px; font-weight: 500; cursor: pointer; }
         .filter-btn.active { background: var(--green-btn); color: white; border-color: var(--green-btn); }
@@ -183,7 +162,7 @@
         .history-btn-row { display: flex; gap: 15px; }
         .history-btn-row button { flex: 1; background: white; border: 1px solid; padding: 10px; border-radius: 20px; font-weight: 500; cursor: pointer; }
 
-        /* --- SCREEN 8: CHORE DETAIL --- */
+        /* --- CHORE DETAIL (Image 6/7) --- */
         .detail-top { display: flex; align-items: center; gap: 15px; padding: 0 20px; margin-bottom: 30px; }
         .detail-icon { font-size: 40px; }
         .detail-info h3 { font-size: 16px; font-weight: 700; }
@@ -198,7 +177,7 @@
         .btn-edit { border-color: #3b98ff !important; color: #000; }
         .btn-delete { border-color: var(--red-btn) !important; color: #000; }
 
-        /* --- SCREEN 9: CREATE HOUSEHOLD --- */
+        /* --- CREATE HOUSEHOLD (Image 9) --- */
         .house-illustration { width: 120px; height: 120px; background: #00d2d3; border-radius: 50%; margin: 20px auto; display: flex; justify-content: center; align-items: center; font-size: 50px; }
         .create-form { padding: 0 20px; }
         .invite-row { display: flex; gap: 10px; margin-bottom: 20px; }
@@ -213,29 +192,30 @@
         .copy-icon { position: absolute; right: 20px; bottom: 30px; font-size: 20px; cursor: pointer; }
         .share-text { text-align: center; font-size: 11px; color: var(--text-gray); margin-top: 15px; }
 
-        /* --- SCREEN 10: PROFILE --- */
-        .settings-icon { position: absolute; right: 20px; font-size: 20px; cursor: pointer; }
-        .profile-top { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
-        .profile-top i { font-size: 70px; }
-        .profile-top h3 { font-size: 18px; margin-top: 10px; }
+        /* --- PROFILE (Image 5 - FIXED COLORS) --- */
+        #screen-profile { background-color: #ffffff; } /* Pastikan putih bersih */
+        .settings-icon { position: absolute; right: 20px; font-size: 20px; cursor: pointer; color: #000; }
+        .profile-top { display: flex; flex-direction: column; align-items: center; margin-top: 10px; background: #fff; }
+        .profile-top i.fa-user { font-size: 80px; color: #000; } /* Ikon hitam pejal */
+        .profile-top h3 { font-size: 18px; margin-top: 10px; font-weight: 700; }
         .profile-top p { font-size: 12px; color: var(--text-gray); }
-        .members-section { padding: 20px; margin-top: 10px; }
-        .members-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 15px; }
+        .members-section { padding: 20px; margin-top: 10px; background: #fff; }
+        .members-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 15px; color: #000; }
         .members-grid { display: flex; justify-content: space-between; }
-        .member-grid-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .member-grid-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
         .member-grid-item img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
-        .member-grid-item span { font-size: 11px; font-weight: 600; }
-        .menu-list { padding: 0 20px; }
-        .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #ddd; font-size: 14px; font-weight: 500; cursor: pointer; }
-        .menu-item i { font-size: 18px; }
-        .logout-container { padding: 20px; position: absolute; bottom: 0; width: 100%; }
+        .member-grid-item span { font-size: 11px; font-weight: 600; color: #000; }
+        .menu-list { padding: 0 20px; background: #fff; }
+        .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #ddd; font-size: 14px; font-weight: 500; cursor: pointer; color: #000; }
+        .menu-item i { font-size: 18px; color: #000; }
+        .logout-container { padding: 20px; position: absolute; bottom: 0; width: 100%; background: #fff; }
     </style>
 </head>
 <body>
 
     <div class="app-container">
         
-        <!-- OVERLAY & SIDEBAR (Image 10 & 11) -->
+        <!-- SIDEBAR (Image 11) -->
         <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
         <div class="sidebar" id="sidebar">
             <div class="sidebar-profile">
@@ -252,39 +232,37 @@
             </div>
         </div>
 
-        <!-- SCREEN 1: LOGIN -->
+        <!-- 1: LOGIN -->
         <div id="screen-login" class="screen active">
-            <div class="login-illustration" role="img" aria-label="Household"></div>
+            <div class="login-illustration"></div>
             <div class="login-title">LOGIN</div>
             <div class="login-form">
                 <div class="input-group">
-                    <label for="login-username" class="sr-only">Username</label>
-                    <input id="login-username" type="text" placeholder="USERNAME" value="Lisa" autocomplete="username">
+                    <input type="text" placeholder="USERNAME" value="Lisa">
                     <i class="fa-regular fa-user"></i>
                 </div>
                 <div class="input-group">
-                    <label for="login-password" class="sr-only">Password</label>
-                    <input id="login-password" type="password" placeholder="PASSWORD" value="123456" autocomplete="current-password">
+                    <input type="password" placeholder="PASSWORD" value="123456">
                     <i class="fa-solid fa-lock"></i>
                 </div>
-                <span class="forgot-pass">forgot password?</span>
+                <span class="forgot-pass" onclick="alert('Please contact admin to reset password.')">forgot password?</span>
                 <div style="text-align: center; margin-top: 30px;">
                     <button class="btn btn-black-border" style="width: 60%;" onclick="nav('home')">LOGIN</button>
                 </div>
             </div>
         </div>
 
-        <!-- SCREEN 2: HOME (Dashboard) -->
+        <!-- 2: HOME (Image 10) -->
         <div id="screen-home" class="screen">
             <div class="home-header" onclick="toggleSidebar()">
                 <div>
                     <div class="greeting">Good Evening,</div>
                     <div class="username">Lisa</div>
                 </div>
-                <i class="fa-regular fa-bell bell-icon"></i>
+                <i class="fa-regular fa-bell bell-icon" onclick="event.stopPropagation(); alert('No new notifications.')"></i>
             </div>
             
-            <div class="household-card">
+            <div class="household-card" onclick="nav('create-house')">
                 <div class="house-icon">🏠</div>
                 <div class="household-info">
                     <h3>Ike Village</h3>
@@ -305,10 +283,11 @@
 
             <div class="upcoming-header">
                 <span>Upcoming Chores</span>
-                <button class="see-all" type="button" onclick="nav('chores')">See All &gt;</button>
+                <span class="see-all" onclick="nav('chores')">See All ></span>
             </div>
 
-            <div class="list-item">
+            <!-- Data Tepat Ikut Gambar 10 -->
+            <div class="list-item" onclick="nav('detail')">
                 <div class="item-icon">🗑️</div>
                 <div class="item-info">
                     <div class="item-title">Take out rubbish</div>
@@ -317,7 +296,7 @@
                 <div class="status-pill status-due">Due</div>
             </div>
 
-            <div class="list-item">
+            <div class="list-item" onclick="nav('detail')">
                 <div class="item-icon">🧹</div>
                 <div class="item-info">
                     <div class="item-title">Sweep the floor</div>
@@ -326,39 +305,37 @@
                 <div class="status-pill status-upcoming">Upcoming</div>
             </div>
 
-            <!-- Bottom Nav -->
             <div class="bottom-nav">
-                <button class="nav-item" type="button" onclick="toggleSidebar()" aria-label="Open menu">
+                <div class="nav-item" onclick="toggleSidebar()">
                     <i class="fa-solid fa-house"></i>
                     <span>HOME</span>
-                </button>
-                <button class="nav-item" type="button" onclick="nav('chores')">
+                </div>
+                <div class="nav-item" onclick="nav('chores')">
                     <i class="fa-regular fa-square-check"></i>
                     <span>CHORES</span>
-                </button>
-                <button class="nav-item" type="button" onclick="nav('history')">
+                </div>
+                <div class="nav-item" onclick="nav('history')">
                     <i class="fa-regular fa-calendar-check"></i>
                     <span>HISTORY</span>
-                </button>
-                <button class="nav-item" type="button" onclick="nav('profile')">
+                </div>
+                <div class="nav-item" onclick="nav('profile')">
                     <i class="fa-solid fa-user"></i>
                     <span>PROFILE</span>
-                </button>
+                </div>
             </div>
         </div>
 
-        <!-- SCREEN 4: CHORES & ADD CHORE -->
+        <!-- 3: CHORES (Image 8) -->
         <div id="screen-chores" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Chores</div>
-                <button type="button" aria-label="Add a chore" style="position:absolute; right:20px; border:0; background:transparent; cursor:pointer;" onclick="document.getElementById('chore-title').focus()">
-                    <i class="fa-solid fa-plus"></i>
-                </button>
+                <i class="fa-solid fa-plus" style="position:absolute; right:20px; cursor:pointer;" onclick="document.getElementById('new-chore-input').focus()"></i>
             </div>
 
             <div class="chores-list">
-                <div class="list-item">
+                <!-- Data Tepat Ikut Gambar 8 -->
+                <div class="list-item" onclick="nav('detail')">
                     <div class="item-icon">🗑️</div>
                     <div class="item-info">
                         <div class="item-title">Take out rubbish</div>
@@ -366,7 +343,7 @@
                     </div>
                     <div class="status-pill status-due">Due</div>
                 </div>
-                <div class="list-item">
+                <div class="list-item" onclick="nav('detail')">
                     <div class="item-icon">🧹</div>
                     <div class="item-info">
                         <div class="item-title">Sweep the floor</div>
@@ -374,7 +351,7 @@
                     </div>
                     <div class="status-pill status-upcoming">Upcoming</div>
                 </div>
-                <div class="list-item">
+                <div class="list-item" onclick="nav('detail')">
                     <div class="item-icon">🍽️</div>
                     <div class="item-info">
                         <div class="item-title">Wash the dishes</div>
@@ -386,28 +363,27 @@
 
             <div class="add-chore-section">
                 <h3>Add Chore</h3>
-                <label class="form-label" for="chore-title">Chore title</label>
-                <input id="chore-title" type="text" placeholder="e.g clean toilet">
+                <label class="form-label">Chore title</label>
+                <input type="text" id="new-chore-input" placeholder="e.g clean toilet">
                 
                 <div class="date-row">
-                    <label class="date-input" for="chore-date">
-                        <i class="fa-regular fa-calendar"></i>
-                        <input id="chore-date" type="date" aria-label="Chore date" style="width:100%; margin:0; padding:0; background:transparent;">
-                    </label>
+                    <div class="date-input" onclick="alert('Date picker opened')">
+                        <i class="fa-regular fa-calendar"></i> select date
+                    </div>
                     <div class="toggle-row">
                         <span>Repeat weekly</span>
                         <label class="switch">
-                            <input type="checkbox" aria-label="Repeat weekly">
+                            <input type="checkbox">
                             <span class="slider"></span>
                         </label>
                     </div>
                 </div>
                 
-                <button id="save-chore" class="btn btn-green" type="button" style="margin-top: 10px;">Save</button>
+                <button class="btn btn-green" style="margin-top: 10px;" onclick="alert('New chore saved successfully!'); document.getElementById('new-chore-input').value=''; nav('home');">Save</button>
             </div>
         </div>
 
-        <!-- SCREEN 5: ASSIGN CHORES -->
+        <!-- 4: ASSIGN (Image 3) -->
         <div id="screen-assign" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('rotation')"></i>
@@ -452,11 +428,11 @@
             </div>
 
             <div class="assign-btn-container">
-                <button class="btn btn-green" onclick="nav('rotation')">Assign</button>
+                <button class="btn btn-green" onclick="alert('Chore assigned!'); nav('rotation');">Assign</button>
             </div>
         </div>
 
-        <!-- SCREEN 6: ROTATION SCHEDULE -->
+        <!-- 5: ROTATION (Image 2) -->
         <div id="screen-rotation" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
@@ -474,8 +450,9 @@
                 <div class="day-box"><span class="day-name">SUN</span><span class="day-num">26</span></div>
             </div>
 
+            <!-- Data Tepat Ikut Gambar 2 -->
             <div class="rotation-list">
-                <div class="rotate-item">
+                <div class="rotate-item" onclick="nav('assign')">
                     <div class="rotate-icon">🗑️</div>
                     <img src="https://ui-avatars.com/api/?name=Jennie&background=333&color=fff" class="rotate-avatar">
                     <div class="rotate-info">
@@ -483,7 +460,7 @@
                         <p>Jennie</p>
                     </div>
                 </div>
-                <div class="rotate-item">
+                <div class="rotate-item" onclick="nav('assign')">
                     <div class="rotate-icon">🧹</div>
                     <img src="https://ui-avatars.com/api/?name=Rose&background=333&color=fff" class="rotate-avatar">
                     <div class="rotate-info">
@@ -491,7 +468,7 @@
                         <p>Rose</p>
                     </div>
                 </div>
-                <div class="rotate-item">
+                <div class="rotate-item" onclick="nav('assign')">
                     <div class="rotate-icon">🍽️</div>
                     <img src="https://ui-avatars.com/api/?name=Lisa&background=333&color=fff" class="rotate-avatar">
                     <div class="rotate-info">
@@ -501,27 +478,29 @@
                 </div>
             </div>
 
-            <div class="auto-rotate-box">
+            <div class="auto-rotate-box" onclick="alert('Auto-rotation enabled for next week!')">
                 <i class="fa-solid fa-rotate-left" style="font-size: 20px;"></i>
                 <span>Auto-rotate every week</span>
             </div>
         </div>
 
-        <!-- SCREEN 7: HISTORY -->
+        <!-- 6: HISTORY (Image 4) -->
         <div id="screen-history" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">History</div>
             </div>
 
+            <!-- Filter Buttons berfungsi -->
             <div class="filter-row">
-                <button class="filter-btn active">All</button>
-                <button class="filter-btn">Completed</button>
-                <button class="filter-btn">In Progress</button>
+                <button class="filter-btn active" onclick="filterHistory('all', this)">All</button>
+                <button class="filter-btn" onclick="filterHistory('completed', this)">Completed</button>
+                <button class="filter-btn" onclick="filterHistory('progress', this)">In Progress</button>
             </div>
 
-            <div class="history-list">
-                <div class="history-item">
+            <!-- Data Tepat Ikut Gambar 4 -->
+            <div class="history-list" id="history-list">
+                <div class="history-item" data-status="completed">
                     <i class="fa-solid fa-circle-check check-icon"></i>
                     <div class="history-info">
                         <h4>Take out rubbish</h4>
@@ -531,7 +510,7 @@
                         Oct 21 2026<br>9AM
                     </div>
                 </div>
-                <div class="history-item">
+                <div class="history-item" data-status="completed">
                     <i class="fa-solid fa-circle-check check-icon"></i>
                     <div class="history-info">
                         <h4>Take out rubbish</h4>
@@ -541,7 +520,7 @@
                         Oct 20 2026<br>12PM
                     </div>
                 </div>
-                <div class="history-item">
+                <div class="history-item" data-status="progress">
                     <i class="fa-solid fa-circle-check check-icon"></i>
                     <div class="history-info">
                         <h4>Sweep the floor</h4>
@@ -553,20 +532,19 @@
                 </div>
             </div>
 
-            <!-- Floating Card -->
             <div class="history-detail-card">
                 <div class="history-detail-header">Chore detail</div>
                 <div class="history-detail-body">
                     <h4>Take out rubbish</h4>
                     <div class="history-btn-row">
                         <button style="border-color: #3b98ff;" onclick="nav('detail')">Edit</button>
-                        <button style="border-color: var(--red-btn);">Delete</button>
+                        <button style="border-color: var(--red-btn);" onclick="alert('Record deleted!'); nav('home');">Delete</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SCREEN 8: CHORE DETAIL -->
+        <!-- 7: CHORE DETAIL (Image 6/7) -->
         <div id="screen-detail" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('history')"></i>
@@ -582,25 +560,25 @@
             </div>
 
             <div class="status-row">
-                <div class="status-btn">Pending</div>
-                <div class="status-btn active">Progress</div>
-                <div class="status-btn">Completed</div>
+                <div class="status-btn" onclick="changeStatus(this)">Pending</div>
+                <div class="status-btn active" onclick="changeStatus(this)">Progress</div>
+                <div class="status-btn" onclick="changeStatus(this)">Completed</div>
             </div>
 
             <div class="reminder-row">
-                <div class="reminder-btn">Set Reminder</div>
-                <div class="reminder-btn" style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="reminder-btn" onclick="alert('Reminder set!')">Set Reminder</div>
+                <div class="reminder-btn" style="display:flex; justify-content:space-between; align-items:center;" onclick="alert('Select reminder time')">
                     One day before <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
                 </div>
             </div>
 
             <div class="detail-actions">
-                <button class="btn-edit">Edit</button>
-                <button class="btn-delete">Delete</button>
+                <button class="btn-edit" onclick="alert('Edit mode opened')">Edit</button>
+                <button class="btn-delete" onclick="alert('Chore deleted!'); nav('home');">Delete</button>
             </div>
         </div>
 
-        <!-- SCREEN 9: CREATE HOUSEHOLD -->
+        <!-- 8: CREATE HOUSEHOLD (Image 9) -->
         <div id="screen-create-house" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
@@ -627,20 +605,18 @@
                 <div class="invite-code-box">
                     <p>Invite Code</p>
                     <h2>BCD241</h2>
-                    <button type="button" class="copy-icon" aria-label="Copy invite code" onclick="copyInviteCode()" style="border:0; background:transparent;">
-                        <i class="fa-regular fa-copy"></i>
-                    </button>
+                    <i class="fa-regular fa-copy copy-icon" onclick="alert('Code Copied!')"></i>
                 </div>
                 <div class="share-text">Share this code with your friends</div>
             </div>
         </div>
 
-        <!-- SCREEN 10: PROFILE -->
+        <!-- 9: PROFILE (Image 5 - FIXED) -->
         <div id="screen-profile" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Profile</div>
-                <i class="fa-solid fa-gear settings-icon"></i>
+                <i class="fa-solid fa-gear settings-icon" onclick="alert('Settings opened')"></i>
             </div>
 
             <div class="profile-top">
@@ -652,22 +628,22 @@
             <div class="members-section">
                 <div class="members-header">
                     <span>Household member (4)</span>
-                    <span style="color: gray; font-weight: 500; font-size: 12px; cursor: pointer;">See All ></span>
+                    <span style="color: gray; font-weight: 500; font-size: 12px; cursor: pointer;" onclick="alert('Viewing all members')">See All ></span>
                 </div>
                 <div class="members-grid">
-                    <div class="member-grid-item">
+                    <div class="member-grid-item" onclick="alert('Rose profile')">
                         <img src="https://ui-avatars.com/api/?name=Rose&background=333&color=fff">
                         <span>Rose</span>
                     </div>
-                    <div class="member-grid-item">
+                    <div class="member-grid-item" onclick="alert('Jennie profile')">
                         <img src="https://ui-avatars.com/api/?name=Jennie&background=333&color=fff">
                         <span>Jennie</span>
                     </div>
-                    <div class="member-grid-item">
+                    <div class="member-grid-item" onclick="alert('Lisa profile')">
                         <img src="https://ui-avatars.com/api/?name=Lisa&background=333&color=fff">
                         <span>Lisa</span>
                     </div>
-                    <div class="member-grid-item">
+                    <div class="member-grid-item" onclick="alert('Jisoo profile')">
                         <img src="https://ui-avatars.com/api/?name=Jisoo&background=333&color=fff">
                         <span>Jisoo</span>
                     </div>
@@ -675,11 +651,11 @@
             </div>
 
             <div class="menu-list">
-                <div class="menu-item">
+                <div class="menu-item" onclick="alert('Notification Settings')">
                     <i class="fa-regular fa-bell"></i>
                     <span>Notification Settings</span>
                 </div>
-                <div class="menu-item">
+                <div class="menu-item" onclick="alert('About App v1.0')">
                     <i class="fa-solid fa-circle-info"></i>
                     <span>About</span>
                 </div>
@@ -696,10 +672,7 @@
         // Navigation Logic
         function nav(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            const target = document.getElementById('screen-' + screenId);
-            if (!target) return;
-            target.classList.add('active');
-            target.scrollTop = 0;
+            document.getElementById('screen-' + screenId).classList.add('active');
             // Close sidebar if open
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('sidebarOverlay').classList.remove('open');
@@ -711,82 +684,38 @@
             document.getElementById('sidebarOverlay').classList.toggle('open');
         }
 
-        // Radio Button Selection
+        // Radio Button Selection (Assign Screen)
         function selectMember(element) {
-            // Remove 'selected' class from all rows
             document.querySelectorAll('.member-row').forEach(row => row.classList.remove('selected'));
-            // Add 'selected' class to clicked row
             element.classList.add('selected');
         }
 
-        // Filter Button Selection (History Screen)
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
+        // Status Button Selection (Detail Screen)
+        function changeStatus(element) {
+            document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // --- LOGIK UNTUK FILTER HISTORY (Supaya butang All/Completed/In Progress berfungsi) ---
+        function filterHistory(type, btnElement) {
+            // Tukar butang aktif
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Tapis senarai
+            const items = document.querySelectorAll('.history-item');
+            items.forEach(item => {
+                const status = item.getAttribute('data-status');
+                if (type === 'all') {
+                    item.style.display = 'flex';
+                } else if (type === 'completed' && status === 'completed') {
+                    item.style.display = 'flex';
+                } else if (type === 'progress' && status === 'progress') {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
             });
-        });
-
-        // Status Button Selection (Chore Detail Screen)
-        const statusBtns = document.querySelectorAll('.status-btn');
-        statusBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                statusBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
-
-        // Add chore from the form
-        document.getElementById('save-chore').addEventListener('click', function() {
-            const titleInput = document.getElementById('chore-title');
-            const dateInput = document.getElementById('chore-date');
-            const title = titleInput.value.trim();
-            if (!title) {
-                titleInput.setCustomValidity('Enter a chore title');
-                titleInput.reportValidity();
-                titleInput.focus();
-                return;
-            }
-            titleInput.setCustomValidity('');
-
-            const item = document.createElement('div');
-            item.className = 'list-item';
-            const icon = document.createElement('div');
-            icon.className = 'item-icon';
-            icon.textContent = '🧹';
-            const info = document.createElement('div');
-            info.className = 'item-info';
-            const itemTitle = document.createElement('div');
-            itemTitle.className = 'item-title';
-            itemTitle.textContent = title;
-            const itemSub = document.createElement('div');
-            itemSub.className = 'item-sub';
-            itemSub.textContent = dateInput.value ? dateInput.value : 'No date selected';
-            info.append(itemTitle, itemSub);
-            const status = document.createElement('div');
-            status.className = 'status-pill status-upcoming';
-            status.textContent = 'Upcoming';
-            item.append(icon, info, status);
-            document.querySelector('#screen-chores .chores-list').appendChild(item);
-
-            titleInput.value = '';
-            dateInput.value = '';
-        });
-
-        async function copyInviteCode() {
-            const code = 'BCD241';
-            try {
-                await navigator.clipboard.writeText(code);
-            } catch (error) {
-                const temporary = document.createElement('textarea');
-                temporary.value = code;
-                document.body.appendChild(temporary);
-                temporary.select();
-                document.execCommand('copy');
-                temporary.remove();
-            }
-            alert('Invite code copied!');
         }
     </script>
 </body>
