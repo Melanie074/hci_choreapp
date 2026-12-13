@@ -32,9 +32,9 @@
 
         h1, h2, h3, h4 { color: var(--text-black); }
         
-        /* --- HEADER & BACK BUTTON --- */
+        /* --- HEADER & BACK BUTTON (IKON STANDARD CHEVRON) --- */
         .header { display: flex; align-items: center; padding: 25px 20px 10px; font-size: 18px; font-weight: 700; position: relative; }
-        .back-btn { font-size: 24px; cursor: pointer; position: absolute; left: 20px; color: #000; font-weight: normal; }
+        .back-btn { font-size: 22px; cursor: pointer; position: absolute; left: 20px; color: #000; }
         .header-title { width: 100%; text-align: center; }
 
         input[type="text"], input[type="password"], input[type="email"] { width: 100%; padding: 15px; border: none; border-radius: 15px; background: var(--mint); font-size: 14px; font-weight: 500; color: var(--text-black); outline: none; margin-bottom: 15px; }
@@ -46,7 +46,7 @@
         .btn-red { background: var(--red-btn); color: white; }
 
         /* =========================================
-           --- SKRIN LOGIN (GAMBAR ANDA KEKAL) --- 
+           --- SKRIN LOGIN (GAMBAR DAH DIPULANGKAN) --- 
            ========================================= */
         #screen-login { 
             justify-content: flex-start; 
@@ -81,13 +81,15 @@
             border-top-left-radius: 20px;
         }
         
+        /* Gambar Login: Guna fail 'roommate.jpg' atau Link Adobe Stock anda */
         .login-image {
             position: absolute;
             top: 20px;
             left: 0;
             width: 100%;
             height: 240px;
-            background: url('roommate.jpg') center/cover no-repeat;
+            background: url('roommate.jpg') center/cover no-repeat, 
+                        url('https://as1.ftcdn.net/v2/jpg/04/11/58/72/1000_F_411587201_neT6Eo2K2kxCQgSkWHEzNrLHekH9DSHq.jpg') center/cover no-repeat;
             background-color: #c4f3e5; 
             border-top-right-radius: 40px;
             border-bottom-right-radius: 40px;
@@ -451,7 +453,8 @@
         <!-- 3: CHORES -->
         <div id="screen-chores" class="screen">
             <div class="header">
-                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
+                <!-- IKON BACK STANDARD (CHEVRON) -->
+                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Chores</div>
                 <i class="fa-solid fa-plus" style="position:absolute; right:20px; cursor:pointer;" onclick="document.getElementById('new-chore-input').focus()"></i>
             </div>
@@ -512,7 +515,7 @@
         <!-- 4: ASSIGN -->
         <div id="screen-assign" class="screen">
             <div class="header">
-                <i class="fa-solid fa-angle-left back-btn" onclick="nav('rotation')"></i>
+                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('rotation')"></i>
                 <div class="header-title">Assign Chores</div>
             </div>
 
@@ -561,7 +564,7 @@
         <!-- 5: ROTATION -->
         <div id="screen-rotation" class="screen">
             <div class="header">
-                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Rotation Schedule</div>
             </div>
             
@@ -613,7 +616,7 @@
         <!-- 6: HISTORY -->
         <div id="screen-history" class="screen">
             <div class="header">
-                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">History</div>
             </div>
 
@@ -661,7 +664,7 @@
                 <div class="history-detail-body">
                     <h4 id="history-card-title">Take out rubbish</h4>
                     <div class="history-btn-row">
-                        <!-- Butang Edit & Delete di History -->
+                        <!-- Butang Edit & Delete di History (Berfungsi) -->
                         <button style="border-color: #3b98ff;" onclick="editChore(this)">Edit</button>
                         <button style="border-color: var(--red-btn);" onclick="deleteChore(this)">Delete</button>
                     </div>
@@ -672,7 +675,7 @@
         <!-- 7: CHORE DETAIL -->
         <div id="screen-detail" class="screen">
             <div class="header">
-                <i class="fa-solid fa-angle-left back-btn" onclick="nav('history')"></i>
+                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('history')"></i>
                 <div class="header-title">Chore Detail</div>
             </div>
 
@@ -693,12 +696,12 @@
             <div class="reminder-row">
                 <div class="reminder-btn" id="btn-set-reminder" onclick="toggleReminder(this)">Set Reminder</div>
                 <div class="reminder-btn" id="btn-reminder-time" style="display:flex; justify-content:space-between; align-items:center;" onclick="changeReminderTime(this)">
-                    <span>One day before</span> <i class="fa-solid fa-angle-right" style="font-size:12px;"></i>
+                    <span>One day before</span> <i class="fa-solid fa-chevron-right" style="font-size:12px;"></i>
                 </div>
             </div>
 
             <div class="detail-actions">
-                <!-- Butang Edit & Delete di Detail -->
+                <!-- Butang Edit & Delete di Detail (Berfungsi) -->
                 <button class="btn-edit" onclick="editChore(this)">Edit</button>
                 <button class="btn-delete" onclick="deleteChore(this)">Delete</button>
             </div>
@@ -707,7 +710,7 @@
         <!-- 8: CREATE HOUSEHOLD -->
         <div id="screen-create-house" class="screen">
             <div class="header">
-                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Create Household</div>
             </div>
 
@@ -740,7 +743,7 @@
         <!-- 9: PROFILE -->
         <div id="screen-profile" class="screen">
             <div class="header">
-                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Profile</div>
                 <i class="fa-solid fa-gear settings-icon" onclick="alert('Settings opened')"></i>
             </div>
@@ -940,18 +943,16 @@
         }
 
         // ==========================================
-        // --- FUNGSI BARU: EDIT DAN DELETE ---
+        // --- FUNGSI EDIT DAN DELETE (BERFUNGSI) ---
         // ==========================================
 
         // Fungsi untuk Edit Tugasan
         function editChore(button) {
-            // Cari elemen tajuk (title) yang berkaitan dengan butang yang ditekan
             let titleElement;
+            // Semak sama ada butang ditekan di skrin History atau skrin Chore Detail
             if (button.closest('.history-detail-card')) {
-                // Jika dalam History card
                 titleElement = button.closest('.history-detail-card').querySelector('h4');
             } else {
-                // Jika dalam Chore Detail screen
                 titleElement = document.querySelector('.detail-info h3');
             }
 
@@ -970,12 +971,12 @@
             let confirmDelete = confirm("Are you sure you want to delete this chore?");
             
             if (confirmDelete) {
-                // Jika butang Delete di skrin Detail, kita pergi balik ke History
+                // Jika butang Delete ditekan di skrin Chore Detail
                 if (button.closest('.detail-actions')) {
                     alert("Chore deleted successfully!");
-                    nav('history'); 
+                    nav('history'); // Kembali ke History selepas padam
                 } 
-                // Jika butang Delete di dalam History card, kita sembunyikan item pertama dalam senarai history
+                // Jika butang Delete ditekan di dalam History Card
                 else if (button.closest('.history-detail-card')) {
                     let historyList = document.getElementById('history-list');
                     if (historyList.firstElementChild) {
