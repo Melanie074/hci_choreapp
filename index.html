@@ -32,8 +32,9 @@
 
         h1, h2, h3, h4 { color: var(--text-black); }
         
+        /* --- HEADER & BACK BUTTON (DIKEMASKINI) --- */
         .header { display: flex; align-items: center; padding: 25px 20px 10px; font-size: 18px; font-weight: 700; position: relative; }
-        .back-btn { font-size: 20px; cursor: pointer; position: absolute; left: 20px; font-weight: normal; }
+        .back-btn { font-size: 24px; cursor: pointer; position: absolute; left: 20px; color: #000; } /* Ikon lebih nipis & tajam */
         .header-title { width: 100%; text-align: center; }
 
         input[type="text"], input[type="password"], input[type="email"] { width: 100%; padding: 15px; border: none; border-radius: 15px; background: var(--mint); font-size: 14px; font-weight: 500; color: var(--text-black); outline: none; margin-bottom: 15px; }
@@ -80,7 +81,7 @@
             border-top-left-radius: 20px;
         }
         
-        /* --- BAHAGIAN GAMBAR --- */
+        /* --- GAMBAR ANDA TETAP DISINI --- */
         .login-image {
             position: absolute;
             top: 20px;
@@ -88,8 +89,6 @@
             width: 100%;
             height: 240px;
             
-            /* 1. Dia akan cari fail roommate.jpg dalam folder anda dulu */
-            /* 2. Kalau tak jumpa, dia guna gambar bunk bed dari Unsplash ni */
             background: url('roommate.jpg') center/cover no-repeat, 
                         url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=800&auto=format&fit=crop') center/cover no-repeat;
             
@@ -272,15 +271,30 @@
         .history-detail-body h4 { font-size: 15px; font-weight: 600; margin-bottom: 15px; }
         .history-btn-row { display: flex; gap: 15px; }
         .history-btn-row button { flex: 1; background: white; border: 1px solid; padding: 10px; border-radius: 20px; font-weight: 500; cursor: pointer; }
+        
+        /* CHORE DETAIL (UPDATE REMINDER) */
         .detail-top { display: flex; align-items: center; gap: 15px; padding: 0 20px; margin-bottom: 30px; }
         .detail-icon { font-size: 40px; }
         .detail-info h3 { font-size: 16px; font-weight: 700; }
         .detail-info p { font-size: 13px; }
         .status-row { display: flex; gap: 10px; padding: 0 20px; margin-bottom: 30px; }
-        .status-btn { flex: 1; padding: 15px 0; border-radius: 12px; border: 1px solid #000; background: white; font-size: 13px; font-weight: 500; text-align: center; cursor: pointer; }
+        .status-btn { flex: 1; padding: 15px 0; border-radius: 12px; border: 1px solid #000; background: white; font-size: 13px; font-weight: 500; text-align: center; cursor: pointer; transition: 0.2s;}
         .status-btn.active { background: var(--green-btn); color: white; border-color: var(--green-btn); }
+        
         .reminder-row { display: flex; gap: 15px; padding: 0 20px; }
-        .reminder-btn { flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #000; background: white; font-size: 12px; text-align: center; cursor: pointer; }
+        .reminder-btn { 
+            flex: 1; 
+            padding: 12px; 
+            border-radius: 20px; 
+            border: 1px solid #000; 
+            background: white; 
+            font-size: 13px; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        
         .detail-actions { position: absolute; bottom: 30px; width: 100%; display: flex; gap: 15px; padding: 0 20px; }
         .detail-actions button { flex: 1; background: white; border: 1px solid; padding: 12px; border-radius: 20px; font-weight: 500; cursor: pointer; }
         .btn-edit { border-color: #3b98ff !important; color: #000; }
@@ -341,7 +355,6 @@
         <div id="screen-login" class="screen active">
             <div class="login-illustration-wrapper">
                 <div class="login-bg-mint"></div>
-                <!-- Bahagian Gambar -->
                 <div class="login-image"></div>
             </div>
 
@@ -443,7 +456,8 @@
         <!-- 3: CHORES -->
         <div id="screen-chores" class="screen">
             <div class="header">
-                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
+                <!-- Menggunakan fa-angle-left untuk rupa yang lebih nipis dan tajam -->
+                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Chores</div>
                 <i class="fa-solid fa-plus" style="position:absolute; right:20px; cursor:pointer;" onclick="document.getElementById('new-chore-input').focus()"></i>
             </div>
@@ -504,7 +518,7 @@
         <!-- 4: ASSIGN -->
         <div id="screen-assign" class="screen">
             <div class="header">
-                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('rotation')"></i>
+                <i class="fa-solid fa-angle-left back-btn" onclick="nav('rotation')"></i>
                 <div class="header-title">Assign Chores</div>
             </div>
 
@@ -553,7 +567,7 @@
         <!-- 5: ROTATION -->
         <div id="screen-rotation" class="screen">
             <div class="header">
-                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Rotation Schedule</div>
             </div>
             
@@ -605,7 +619,7 @@
         <!-- 6: HISTORY -->
         <div id="screen-history" class="screen">
             <div class="header">
-                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">History</div>
             </div>
 
@@ -660,10 +674,10 @@
             </div>
         </div>
 
-        <!-- 7: CHORE DETAIL -->
+        <!-- 7: CHORE DETAIL (DAH DIBETULKAN) -->
         <div id="screen-detail" class="screen">
             <div class="header">
-                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('history')"></i>
+                <i class="fa-solid fa-angle-left back-btn" onclick="nav('history')"></i>
                 <div class="header-title">Chore Detail</div>
             </div>
 
@@ -682,9 +696,10 @@
             </div>
 
             <div class="reminder-row">
-                <div class="reminder-btn" onclick="alert('Reminder set!')">Set Reminder</div>
-                <div class="reminder-btn" style="display:flex; justify-content:space-between; align-items:center;" onclick="alert('Select reminder time')">
-                    One day before <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+                <!-- Butang Reminder yang berfungsi -->
+                <div class="reminder-btn" id="btn-set-reminder" onclick="toggleReminder(this)">Set Reminder</div>
+                <div class="reminder-btn" id="btn-reminder-time" style="display:flex; justify-content:space-between; align-items:center;" onclick="changeReminderTime(this)">
+                    <span>One day before</span> <i class="fa-solid fa-angle-right" style="font-size:10px;"></i>
                 </div>
             </div>
 
@@ -697,7 +712,7 @@
         <!-- 8: CREATE HOUSEHOLD -->
         <div id="screen-create-house" class="screen">
             <div class="header">
-                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Create Household</div>
             </div>
 
@@ -730,7 +745,7 @@
         <!-- 9: PROFILE -->
         <div id="screen-profile" class="screen">
             <div class="header">
-                <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
+                <i class="fa-solid fa-angle-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Profile</div>
                 <i class="fa-solid fa-gear settings-icon" onclick="alert('Settings opened')"></i>
             </div>
@@ -883,6 +898,32 @@
         function changeStatus(element) {
             document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
+        }
+
+        // --- LOGIK BUTANG REMINDER YANG BERFUNGSI ---
+        function toggleReminder(btn) {
+            if(btn.innerText === "Set Reminder") {
+                btn.innerText = "Reminder Set";
+                btn.style.backgroundColor = "var(--green-btn)";
+                btn.style.color = "white";
+            } else {
+                btn.innerText = "Set Reminder";
+                btn.style.backgroundColor = "white";
+                btn.style.color = "black";
+            }
+        }
+
+        function changeReminderTime(btn) {
+            const textSpan = btn.querySelector('span');
+            let currentText = textSpan.innerText;
+            
+            if (currentText === "One day before") {
+                textSpan.innerText = "1 hour before";
+            } else if (currentText === "1 hour before") {
+                textSpan.innerText = "One week before";
+            } else {
+                textSpan.innerText = "One day before";
+            }
         }
 
         function filterHistory(type, btnElement) {
