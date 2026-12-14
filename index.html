@@ -146,7 +146,6 @@
         .form-label { font-size: 13px; font-weight: 600; margin-bottom: 5px; display: block; }
         .date-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
         
-        /* --- DATE INPUT (CUSTOM MODAL TRIGGER) --- */
         .date-wrapper { width: 55%; }
         .date-input { display: flex; align-items: center; background: var(--mint); padding: 12px 15px; border-radius: 15px; font-size: 14px; cursor: pointer; width: 100%; }
         .date-input i { margin-right: 10px; }
@@ -256,7 +255,7 @@
         .logout-container { padding: 20px; position: absolute; bottom: 0; width: 100%; background: #fff; }
 
         /* =========================================
-           --- CUSTOM CALENDAR MODAL (UNTUK LAPTOP & PHONE) ---
+           --- CUSTOM CALENDAR MODAL ---
            ========================================= */
         .calendar-modal-overlay {
             position: absolute;
@@ -344,9 +343,7 @@
                     <span id="cal-month-year">Month Year</span>
                     <button class="cal-nav-btn" onclick="changeCalendarMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-                <div class="cal-grid" id="cal-grid">
-                    <!-- Diisi oleh JS -->
-                </div>
+                <div class="cal-grid" id="cal-grid"></div>
                 <button class="cal-close-btn" onclick="closeCalendarModal()">Cancel</button>
             </div>
         </div>
@@ -469,7 +466,6 @@
                 <input type="text" id="new-chore-input" placeholder="e.g clean toilet">
                 
                 <div class="date-row">
-                    <!-- Bila klik, buka custom calendar modal -->
                     <div class="date-wrapper" onclick="openCalendarModal()">
                         <div class="date-input" id="date-display">
                             <i class="fa-regular fa-calendar"></i> <span id="selected-date-text">select date</span>
@@ -510,22 +506,22 @@
                 
                 <div class="member-row" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://ui-avatars.com/api/?name=Jennie&background=333&color=fff" class="member-img">
+                    <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg" class="member-img">
                     <div class="member-name">Jennie</div>
                 </div>
                 <div class="member-row" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://ui-avatars.com/api/?name=Rose&background=333&color=fff" class="member-img">
+                    <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" class="member-img">
                     <div class="member-name">Rose</div>
                 </div>
                 <div class="member-row selected" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://ui-avatars.com/api/?name=Lisa&background=333&color=fff" class="member-img">
+                    <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" class="member-img">
                     <div class="member-name">Lisa</div>
                 </div>
                 <div class="member-row" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://ui-avatars.com/api/?name=Jisoo&background=333&color=fff" class="member-img">
+                    <img src="https://i.pinimg.com/736x/e8/61/2e/e8612e4fe467b4f248cb4a1a9f371562.jpg" class="member-img">
                     <div class="member-name">Jisoo</div>
                 </div>
             </div>
@@ -561,7 +557,7 @@
             <div class="rotation-list" id="rotation-list-container">
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-trash-can rotate-icon"></i>
-                    <img src="https://ui-avatars.com/api/?name=Jennie&background=333&color=fff" class="rotate-avatar" id="avatar-0">
+                    <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg" class="rotate-avatar" id="avatar-0">
                     <div class="rotate-info">
                         <h4>Take out rubbish</h4>
                         <p id="name-0">Jennie</p>
@@ -569,7 +565,7 @@
                 </div>
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-broom rotate-icon"></i>
-                    <img src="https://ui-avatars.com/api/?name=Rose&background=333&color=fff" class="rotate-avatar" id="avatar-1">
+                    <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" class="rotate-avatar" id="avatar-1">
                     <div class="rotate-info">
                         <h4>Sweep the floor</h4>
                         <p id="name-1">Rose</p>
@@ -577,7 +573,7 @@
                 </div>
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-utensils rotate-icon"></i>
-                    <img src="https://ui-avatars.com/api/?name=Lisa&background=333&color=fff" class="rotate-avatar" id="avatar-2">
+                    <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" class="rotate-avatar" id="avatar-2">
                     <div class="rotate-info">
                         <h4>Wash the dishes</h4>
                         <p id="name-2">Lisa</p>
@@ -685,7 +681,7 @@
             </div>
         </div>
 
-        <!-- 9: PROFILE -->
+        <!-- 9: PROFILE (GAMBAR SEBENAR) -->
         <div id="screen-profile" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
@@ -694,7 +690,7 @@
             </div>
 
             <div class="profile-top">
-                <i class="fa-solid fa-user"></i>
+                <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 5px;">
                 <h3>Lisa</h3>
                 <p>lisa@gmail.com</p>
             </div>
@@ -706,19 +702,19 @@
                 </div>
                 <div class="members-grid">
                     <div class="member-grid-item" onclick="alert('Rose profile')">
-                        <img src="https://ui-avatars.com/api/?name=Rose&background=333&color=fff">
+                        <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg">
                         <span>Rose</span>
                     </div>
                     <div class="member-grid-item" onclick="alert('Jennie profile')">
-                        <img src="https://ui-avatars.com/api/?name=Jennie&background=333&color=fff">
+                        <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg">
                         <span>Jennie</span>
                     </div>
                     <div class="member-grid-item" onclick="alert('Lisa profile')">
-                        <img src="https://ui-avatars.com/api/?name=Lisa&background=333&color=fff">
+                        <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg">
                         <span>Lisa</span>
                     </div>
                     <div class="member-grid-item" onclick="alert('Jisoo profile')">
-                        <img src="https://ui-avatars.com/api/?name=Jisoo&background=333&color=fff">
+                        <img src="https://i.pinimg.com/736x/e8/61/2e/e8612e4fe467b4f248cb4a1a9f371562.jpg">
                         <span>Jisoo</span>
                     </div>
                 </div>
@@ -763,7 +759,7 @@
         let currentHistoryFilter = 'completed';
 
         // ==========================================
-        // --- CUSTOM CALENDAR MODAL (LAPTOP & PHONE) ---
+        // --- CUSTOM CALENDAR MODAL ---
         // ==========================================
         let calCurrentDate = new Date();
         let selectedDateISO = '';
@@ -798,7 +794,6 @@
             const grid = document.getElementById('cal-grid');
             grid.innerHTML = '';
 
-            // Day names
             ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => {
                 const div = document.createElement('div');
                 div.className = 'cal-day-name';
@@ -1188,7 +1183,13 @@
             for(let i=0; i<3; i++) {
                 let currentMember = members[i];
                 document.getElementById(`name-${i}`).innerText = currentMember;
-                document.getElementById(`avatar-${i}`).src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
+                const avatarUrls = {
+                    'Jennie': 'https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg',
+                    'Rose': 'https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg',
+                    'Lisa': 'https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg',
+                    'Jisoo': 'https://i.pinimg.com/736x/e8/61/2e/e8612e4fe467b4f248cb4a1a9f371562.jpg'
+                };
+                document.getElementById(`avatar-${i}`).src = avatarUrls[currentMember] || `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
             }
             alert('Tugasan telah diputar secara automatik untuk minggu hadapan!');
         }
