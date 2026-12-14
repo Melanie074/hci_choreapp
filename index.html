@@ -506,22 +506,23 @@
                 
                 <div class="member-row" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg" class="member-img">
+                    <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg" class="member-img" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jennie&background=333&color=fff';">
                     <div class="member-name">Jennie</div>
                 </div>
                 <div class="member-row" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" class="member-img">
+                    <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" class="member-img" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Rose&background=333&color=fff';">
                     <div class="member-name">Rose</div>
                 </div>
                 <div class="member-row selected" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" class="member-img">
+                    <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" class="member-img" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Lisa&background=333&color=fff';">
                     <div class="member-name">Lisa</div>
                 </div>
                 <div class="member-row" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <img src="https://i.pinimg.com/736x/e8/61/2e/e8612e4fe467b4f248cb4a1a9f371562.jpg" class="member-img">
+                    <!-- JISOO: Guna pautan pin.it melalui Microlink image proxy -->
+                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fpin.it%2F7Gvhs23rO&embed=image" class="member-img" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jisoo&background=333&color=fff';">
                     <div class="member-name">Jisoo</div>
                 </div>
             </div>
@@ -557,7 +558,7 @@
             <div class="rotation-list" id="rotation-list-container">
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-trash-can rotate-icon"></i>
-                    <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg" class="rotate-avatar" id="avatar-0">
+                    <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg" class="rotate-avatar" id="avatar-0" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jennie&background=333&color=fff';">
                     <div class="rotate-info">
                         <h4>Take out rubbish</h4>
                         <p id="name-0">Jennie</p>
@@ -565,7 +566,7 @@
                 </div>
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-broom rotate-icon"></i>
-                    <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" class="rotate-avatar" id="avatar-1">
+                    <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" class="rotate-avatar" id="avatar-1" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Rose&background=333&color=fff';">
                     <div class="rotate-info">
                         <h4>Sweep the floor</h4>
                         <p id="name-1">Rose</p>
@@ -573,7 +574,7 @@
                 </div>
                 <div class="rotate-item" onclick="nav('assign')">
                     <i class="fa-solid fa-utensils rotate-icon"></i>
-                    <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" class="rotate-avatar" id="avatar-2">
+                    <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" class="rotate-avatar" id="avatar-2" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Lisa&background=333&color=fff';">
                     <div class="rotate-info">
                         <h4>Wash the dishes</h4>
                         <p id="name-2">Lisa</p>
@@ -681,7 +682,7 @@
             </div>
         </div>
 
-        <!-- 9: PROFILE (GAMBAR SEBENAR) -->
+        <!-- 9: PROFILE -->
         <div id="screen-profile" class="screen">
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
@@ -690,7 +691,7 @@
             </div>
 
             <div class="profile-top">
-                <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 5px;">
+                <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 5px;" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Lisa&background=333&color=fff';">
                 <h3>Lisa</h3>
                 <p>lisa@gmail.com</p>
             </div>
@@ -702,19 +703,20 @@
                 </div>
                 <div class="members-grid">
                     <div class="member-grid-item" onclick="alert('Rose profile')">
-                        <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg">
+                        <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Rose&background=333&color=fff';">
                         <span>Rose</span>
                     </div>
                     <div class="member-grid-item" onclick="alert('Jennie profile')">
-                        <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg">
+                        <img src="https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jennie&background=333&color=fff';">
                         <span>Jennie</span>
                     </div>
                     <div class="member-grid-item" onclick="alert('Lisa profile')">
-                        <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg">
+                        <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Lisa&background=333&color=fff';">
                         <span>Lisa</span>
                     </div>
                     <div class="member-grid-item" onclick="alert('Jisoo profile')">
-                        <img src="https://i.pinimg.com/736x/e8/61/2e/e8612e4fe467b4f248cb4a1a9f371562.jpg">
+                        <!-- JISOO: Guna pautan pin.it -->
+                        <img src="https://api.microlink.io/?url=https%3A%2F%2Fpin.it%2F7Gvhs23rO&embed=image" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jisoo&background=333&color=fff';">
                         <span>Jisoo</span>
                     </div>
                 </div>
@@ -739,9 +741,9 @@
     </div>
 
     <script>
-        // ==========================================
-        // --- DATA & STATE ---
-        // ==========================================
+        // URL Gambar Jisoo (via Microlink dari pin.it) + fallback
+        const JISOO_AVATAR_URL = 'https://api.microlink.io/?url=https%3A%2F%2Fpin.it%2F7Gvhs23rO&embed=image';
+
         let chores = [
             { id: 'c1', title: 'Take out rubbish', icon: '🗑️', dueShort: 'Today - 8PM', dueFull: 'Due: Today , 8PM', badge: 'Due', badgeClass: 'status-due', status: 'pending', assignee: 'Jennie' },
             { id: 'c2', title: 'Sweep the floor', icon: '🧹', dueShort: 'Tomorrow - 9AM', dueFull: 'Due: Tomorrow , 9AM', badge: 'Upcoming', badgeClass: 'status-upcoming', status: 'progress', assignee: 'Rose' },
@@ -762,7 +764,6 @@
         // --- CUSTOM CALENDAR MODAL ---
         // ==========================================
         let calCurrentDate = new Date();
-        let selectedDateISO = '';
 
         function openCalendarModal() {
             const picker = document.getElementById('real-date-picker');
@@ -1180,16 +1181,23 @@
         function rotateSchedule() {
             let lastMember = members.pop();
             members.unshift(lastMember);
+
+            const avatarUrls = {
+                'Jennie': 'https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg',
+                'Rose': 'https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg',
+                'Lisa': 'https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg',
+                'Jisoo': JISOO_AVATAR_URL
+            };
+
             for(let i=0; i<3; i++) {
                 let currentMember = members[i];
                 document.getElementById(`name-${i}`).innerText = currentMember;
-                const avatarUrls = {
-                    'Jennie': 'https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg',
-                    'Rose': 'https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg',
-                    'Lisa': 'https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg',
-                    'Jisoo': 'https://i.pinimg.com/736x/e8/61/2e/e8612e4fe467b4f248cb4a1a9f371562.jpg'
+                const imgEl = document.getElementById(`avatar-${i}`);
+                imgEl.src = avatarUrls[currentMember] || `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
+                imgEl.onerror = function() {
+                    this.onerror = null;
+                    this.src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
                 };
-                document.getElementById(`avatar-${i}`).src = avatarUrls[currentMember] || `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
             }
             alert('Tugasan telah diputar secara automatik untuk minggu hadapan!');
         }
