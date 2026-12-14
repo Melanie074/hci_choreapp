@@ -739,12 +739,10 @@
         function updateHouseholdName(newName) {
             const clean = (newName || '').trim();
             householdName = clean || 'Ike Village';
-
             const homeEl = document.getElementById('home-household-name');
             if (homeEl) homeEl.innerText = householdName;
             const settingsEl = document.getElementById('settings-household-name');
             if (settingsEl) settingsEl.innerText = householdName;
-
             try { localStorage.setItem('householdName', householdName); } catch (e) {}
         }
 
@@ -758,6 +756,18 @@
             if (settingsEl) settingsEl.innerText = householdName;
         }
 
+        // --- ICON BY CHORE NAME ---
+        function getIconForChore(title) {
+            const t = (title || '').toLowerCase();
+            if (t.includes('rubbish') || t.includes('trash') || t.includes('garbage') || t.includes('bin')) return '🗑️';
+            if (t.includes('sweep') || t.includes('vacuum') || t.includes('mop') || t.includes('floor')) return '🧹';
+            if (t.includes('wash') || t.includes('dish') || t.includes('plate')) return '🍽️';
+            if (t.includes('toilet') || t.includes('bathroom') || t.includes('clean')) return '🧼';
+            if (t.includes('laundry') || t.includes('clothes')) return '👕';
+            if (t.includes('cook') || t.includes('meal') || t.includes('dinner')) return '🍳';
+            return '📝';
+        }
+
         let chores = [
             { id: 'c1', title: 'Take out rubbish', icon: '🗑️', dueShort: 'Today - 8PM', dueFull: 'Due: Today , 8PM', badge: 'Due', badgeClass: 'status-due', status: 'pending', assignee: 'Jennie' },
             { id: 'c2', title: 'Sweep the floor', icon: '🧹', dueShort: 'Tomorrow - 9AM', dueFull: 'Due: Tomorrow , 9AM', badge: 'Upcoming', badgeClass: 'status-upcoming', status: 'progress', assignee: 'Rose' },
@@ -765,9 +775,9 @@
         ];
 
         let historyItems = [
-            { id: 'h3', title: 'Sweep the floor', assignee: 'Jennie', date: 'Oct 19 2026', time: '5PM', status: 'progress' },
-            { id: 'h1', title: 'Take out rubbish', assignee: 'Jisoo', date: 'Oct 21 2026', time: '9AM', status: 'completed' },
-            { id: 'h2', title: 'Take out rubbish', assignee: 'Lisa', date: 'Oct 20 2026', time: '12PM', status: 'completed' }
+            { id: 'h3', choreId: 'c2', title: 'Sweep the floor', assignee: 'Jennie', date: 'Oct 19 2026', time: '5PM', status: 'progress' },
+            { id: 'h1', choreId: 'c1', title: 'Take out rubbish', assignee: 'Jisoo', date: 'Oct 21 2026', time: '9AM', status: 'completed' },
+            { id: 'h2', choreId: 'c1', title: 'Take out rubbish', assignee: 'Lisa', date: 'Oct 20 2026', time: '12PM', status: 'completed' }
         ];
 
         let notifications = [
@@ -1128,17 +1138,36 @@
             hours = hours % 12; hours = hours ? hours : 12;
             minutes = minutes < 10 ? '0' + minutes : minutes;
             const timeStr = `${hours}${ampm}`;
-            let existingIndex = historyItems.findIndex(h => h.title.toLowerCase() === chore.title.toLowerCase());
+
+            // Prefer matching by choreId
+            let existingIndex = historyItems.findIndex(h => h.choreId && h.choreId === chore.id);
+            if (existingIndex === -1) {
+                existingIndex = historyItems.findIndex(h => h.title.toLowerCase() === chore.title.toLowerCase());
+            }
+
             if (existingIndex !== -1) {
                 const updated = historyItems.splice(existingIndex, 1)[0];
-                updated.status = 'completed'; updated.date = dateStr; updated.time = timeStr;
+                updated.status = 'completed';
+                updated.date = dateStr;
+                updated.time = timeStr;
+                updated.title = chore.title;
+                updated.choreId = chore.id;
                 historyItems.unshift(updated);
                 selectedHistoryId = updated.id;
             } else {
                 const newId = 'h' + Date.now();
-                historyItems.unshift({ id: newId, title: chore.title, assignee: chore.assignee || 'Lisa', date: dateStr, time: timeStr, status: 'completed' });
+                historyItems.unshift({
+                    id: newId,
+                    choreId: chore.id,
+                    title: chore.title,
+                    assignee: chore.assignee || 'Lisa',
+                    date: dateStr,
+                    time: timeStr,
+                    status: 'completed'
+                });
                 selectedHistoryId = newId;
             }
+
             currentHistoryFilter = 'completed';
             renderHistoryList('completed');
             pushNotification('Chore Completed', `"${chore.title}" by ${chore.assignee || 'Lisa'} is marked Completed and added to History.`, 'completed', true);
@@ -1161,9 +1190,13 @@
             let statusBadge = 'Upcoming', statusClass = 'status-upcoming';
             if (isWeekly) { statusBadge = 'Weekly'; statusClass = 'status-weekly'; }
             const newChore = {
-                id: 'c' + Date.now(), title, icon: '📝',
-                dueShort: displayDate, dueFull,
-                badge: statusBadge, badgeClass: statusClass,
+                id: 'c' + Date.now(),
+                title: title,
+                icon: getIconForChore(title),
+                dueShort: displayDate,
+                dueFull,
+                badge: statusBadge,
+                badgeClass: statusClass,
                 status: 'pending',
                 assignee: document.getElementById('profile-name').innerText || 'Lisa'
             };
@@ -1182,12 +1215,25 @@
         function editActiveDetail() {
             const chore = chores.find(c => c.id === activeDetailId);
             if (!chore) return;
+            const oldTitle = chore.title;
             const newTitle = prompt("Edit Chore Title:", chore.title);
             if (newTitle !== null && newTitle.trim() !== "") {
                 chore.title = newTitle.trim();
+                chore.icon = getIconForChore(chore.title); // update icon by new title
+
                 document.getElementById('detail-screen-title').innerText = chore.title;
+                document.getElementById('detail-screen-icon').innerText = chore.icon;
+
+                // Update linked history record title if it exists
+                historyItems.forEach(h => {
+                    if (h.choreId === chore.id) {
+                        h.title = chore.title;
+                    }
+                });
+
                 renderHomeUpcoming();
                 renderChoresList();
+                renderHistoryList(currentHistoryFilter);
                 alert('Chore updated successfully!');
             }
         }
