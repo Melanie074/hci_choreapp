@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
+        /* --- GLOBAL STYLES & COLORS --- */
         :root {
             --mint: #c4f3e5;
             --green-btn: #17b854;
@@ -76,17 +77,19 @@
         .btn-green { background: var(--green-btn); color: white; }
         .btn-red { background: var(--red-btn); color: white; }
 
-        /* LOGIN */
+        /* --- LOGIN SCREEN --- */
         #screen-login { justify-content: flex-start; padding-top: 0; background-color: #ffffff; }
         .login-illustration-wrapper { width: 100%; height: 280px; position: relative; margin-bottom: 30px; flex-shrink: 0; }
         .login-bg-mint { position: absolute; top: 20px; left: 0; width: 100%; height: 240px; background-color: #bdf3e6; border-top-right-radius: 40px; border-bottom-right-radius: 40px; }
         .login-bg-mint::before { content: ''; position: absolute; top: -20px; left: 20px; width: 60px; height: 40px; background-color: #bdf3e6; border-top-left-radius: 20px; }
+        
         .login-image {
             position: absolute; top: 20px; left: 0; width: 100%; height: 240px;
             background: url('roommate.jpg') center/cover no-repeat, 
                         url('https://as1.ftcdn.net/v2/jpg/04/11/58/72/1000_F_411587201_neT6Eo2K2kxCQgSkWHEzNrLHekH9DSHq.jpg') center/cover no-repeat;
             background-color: #c4f3e5; border-top-right-radius: 40px; border-bottom-right-radius: 40px; box-shadow: -10px 0 0 #bdf3e6; 
         }
+
         .login-title-custom { text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 25px; color: #000; }
         .login-title-line { width: 100px; height: 4px; background: #00e5ff; margin: 8px auto 0; }
         .login-card-custom { background: #bdf3e6; border-radius: 25px; padding: 30px 25px; margin: 0 25px 30px; }
@@ -98,7 +101,7 @@
         .btn-login-neon { display: block; width: 180px; margin: 0 auto; background: #00e5ff; border: 2px solid #000; border-radius: 30px; padding: 12px; font-size: 18px; font-weight: 700; text-align: center; cursor: pointer; color: #000; transition: 0.2s; }
         .btn-login-neon:hover { background: #00d0e6; }
 
-        /* HOME */
+        /* --- HOME --- */
         .home-header { padding: 25px 20px 10px; display: flex; justify-content: space-between; align-items: center; }
         .home-header-left { display: flex; align-items: center; gap: 12px; }
         .menu-icon { font-size: 22px; cursor: pointer; color: #000; padding: 4px; }
@@ -140,7 +143,7 @@
         .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; font-weight: 600; cursor: pointer; color: #000; }
         .nav-item i { font-size: 20px; margin-bottom: 5px; }
 
-        /* SIDEBAR */
+        /* --- SIDEBAR --- */
         .sidebar-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.35); display: none; z-index: 30; }
         .sidebar { position: absolute; top: 0; left: -80%; width: 75%; height: 100%; background: var(--mint); z-index: 31; transition: 0.3s; padding: 40px 20px; border-top-right-radius: 30px; border-bottom-right-radius: 30px; }
         .sidebar.open { left: 0; }
@@ -149,7 +152,7 @@
         .sidebar-links { display: flex; flex-direction: column; gap: 25px; font-size: 16px; font-weight: 600; text-align: center; }
         .sidebar-links a { color: var(--text-black); text-decoration: none; cursor: pointer; }
 
-        /* CHORES & ADD */
+        /* --- CHORES & ADD --- */
         .chores-list { padding: 0 20px; }
         .add-chore-section { padding: 20px; }
         .add-chore-section h3 { font-size: 18px; margin-bottom: 15px; }
@@ -167,7 +170,7 @@
         input:checked + .slider { background-color: var(--green-btn); }
         input:checked + .slider:before { transform: translateX(18px); }
 
-        /* ASSIGN */
+        /* --- ASSIGN --- */
         .assign-top { display: flex; justify-content: center; align-items: center; gap: 20px; margin: 20px 0 40px; }
         .assign-icon { font-size: 40px; }
         .assign-oval { background: var(--green-light); padding: 15px 30px; border-radius: 50px; text-align: center; width: 200px; }
@@ -185,7 +188,7 @@
         .rotate-checkbox input { width: 20px; height: 20px; margin-right: 10px; accent-color: var(--green-btn); }
         .assign-btn-container { padding: 0 20px; margin-top: auto; margin-bottom: 30px; }
 
-        /* ROTATION */
+        /* --- ROTATION --- */
         .rotation-subtitle { text-align: center; font-weight: 700; font-size: 14px; margin-bottom: 20px; color: #000; }
         .calendar-strip { margin: 0 20px 30px; border: 2px solid #000; border-radius: 15px; display: flex; justify-content: space-between; padding: 15px 10px; background: #f4fbf4; }
         .day-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -201,7 +204,7 @@
         .auto-rotate-box:hover { background: #e2f7e2; }
         .auto-rotate-box i { font-size: 20px; color: #000; }
 
-        /* HISTORY */
+        /* --- HISTORY --- */
         #screen-history { padding-bottom: 200px; }
         .filter-row { display: flex; gap: 10px; padding: 0 20px; margin-bottom: 20px; }
         .filter-btn { padding: 8px 20px; border-radius: 20px; border: 1px solid #000; background: white; font-size: 13px; font-weight: 500; cursor: pointer; }
@@ -221,7 +224,7 @@
         .history-btn-row { display: flex; gap: 15px; }
         .history-btn-row button { flex: 1; background: white; border: 1px solid; padding: 10px; border-radius: 20px; font-weight: 500; cursor: pointer; }
 
-        /* DETAIL */
+        /* --- CHORE DETAIL --- */
         .detail-top { display: flex; align-items: center; gap: 15px; padding: 0 20px; margin-bottom: 30px; }
         .detail-icon { font-size: 40px; }
         .detail-info h3 { font-size: 16px; font-weight: 700; }
@@ -236,7 +239,7 @@
         .btn-edit { border-color: #3b98ff !important; color: #000; }
         .btn-delete { border-color: var(--red-btn) !important; color: #000; }
 
-        /* CREATE HOUSEHOLD */
+        /* --- CREATE HOUSEHOLD --- */
         .house-illustration { width: 120px; height: 120px; background: #00d2d3; border-radius: 50%; margin: 20px auto; display: flex; justify-content: center; align-items: center; font-size: 50px; }
         .create-form { padding: 0 20px; }
         .invite-row { display: flex; gap: 10px; margin-bottom: 20px; }
@@ -251,7 +254,7 @@
         .copy-icon { position: absolute; right: 20px; bottom: 30px; font-size: 20px; cursor: pointer; }
         .share-text { text-align: center; font-size: 11px; color: var(--text-gray); margin-top: 15px; }
 
-        /* PROFILE */
+        /* --- PROFILE --- */
         #screen-profile { background-color: #ffffff; }
         .settings-icon { position: absolute; right: 20px; font-size: 20px; cursor: pointer; color: #000; }
         .profile-top { display: flex; flex-direction: column; align-items: center; margin-top: 10px; background: #fff; }
@@ -269,7 +272,7 @@
         .menu-item i { font-size: 18px; color: #000; }
         .logout-container { padding: 20px; position: absolute; bottom: 0; width: 100%; background: #fff; }
 
-        /* CALENDAR MODAL */
+        /* --- CUSTOM CALENDAR MODAL --- */
         .calendar-modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 150; padding: 20px; }
         .calendar-modal-overlay.open { display: flex; }
         .calendar-modal { background: #ffffff; width: 100%; max-width: 320px; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 2px solid #000; }
@@ -284,7 +287,7 @@
         .cal-day.selected { background: var(--green-btn); color: white; font-weight: 700; }
         .cal-close-btn { margin-top: 15px; width: 100%; padding: 10px; border-radius: 20px; border: 1px solid #000; background: var(--mint); font-weight: 600; cursor: pointer; }
 
-        /* SETTINGS MODAL */
+        /* --- SETTINGS MODAL --- */
         .settings-modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 160; padding: 18px; }
         .settings-modal-overlay.open { display: flex; }
         .settings-modal { background: #ffffff; width: 100%; max-width: 330px; max-height: 85vh; overflow-y: auto; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 2px solid #000; }
@@ -303,7 +306,7 @@
         .settings-save-btn { background: var(--green-btn); color: white; border: none; }
         .settings-cancel-btn { background: var(--mint); color: #000; border: 1px solid #000; }
 
-        /* NOTIFICATION CENTER MODAL */
+        /* --- NOTIFICATION CENTER MODAL --- */
         .notif-modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); display: none; justify-content: center; align-items: center; z-index: 200; padding: 18px; }
         .notif-modal-overlay.open { display: flex; }
         .notif-modal { background: #ffffff; width: 100%; max-width: 340px; max-height: 80vh; overflow-y: auto; border-radius: 20px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 2px solid #000; }
@@ -318,7 +321,7 @@
         .notif-actions button { flex: 1; padding: 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #000; background: var(--mint); }
         .notif-actions button.primary { background: var(--green-btn); color: white; border-color: var(--green-btn); }
 
-        /* TOAST */
+        /* --- TOAST BANNER --- */
         .toast-banner { position: absolute; top: 12px; left: 50%; transform: translateX(-50%) translateY(-100px); width: 90%; max-width: 340px; background: #1e293b; color: white; padding: 12px 14px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); font-size: 12px; z-index: 250; display: flex; align-items: center; gap: 10px; transition: transform 0.35s ease; border-left: 5px solid var(--green-btn); }
         .toast-banner.show { transform: translateX(-50%) translateY(0); }
         .toast-banner i { font-size: 18px; color: #73e8e8; }
@@ -763,7 +766,7 @@
             notifications.unshift(newNotif);
             updateBellBadge();
             renderNotificationsList();
-            if (triggerToast) showToast(`🔔 ${title}: ${message}`);
+            if (triggerToast) showToast(`${title}: ${message}`);
             sendBrowserNotification(title, message);
         }
 
@@ -831,15 +834,15 @@
 
         function requestBrowserNotifPermission() {
             if (!('Notification' in window)) {
-                alert('Browser ini tidak menyokong System Notifications.');
+                alert('This browser does not support System Notifications.');
                 return;
             }
             Notification.requestPermission().then(perm => {
                 if (perm === 'granted') {
-                    alert('System Alert enabled! Anda akan dapat pop-up notification.');
-                    new Notification('Chore App Alerts Enabled', { body: 'Anda akan dimaklumkan untuk upcoming chores.' });
+                    alert('System Alert enabled! You will receive pop-up notifications.');
+                    new Notification('Chore App Alerts Enabled', { body: 'You will be notified about upcoming chores.' });
                 } else {
-                    alert('Permission denied.');
+                    alert('Permission denied. Please allow notifications in browser settings.');
                 }
             });
         }
@@ -879,7 +882,7 @@
             if (newEmail) document.getElementById('profile-email').innerText = newEmail;
 
             if (notificationsEnabled) {
-                pushNotification('Settings Saved', 'Notifikasi diaktifkan. Auto-rotate: ' + (autoRotateOn ? 'ON' : 'OFF'), 'info', true);
+                pushNotification('Settings Saved', `Notifications enabled. Auto-rotate: ${autoRotateOn ? 'ON' : 'OFF'}`, 'info', true);
             } else {
                 alert('Settings saved. Notifications are OFF.');
             }
@@ -891,7 +894,7 @@
                 historyItems = [];
                 selectedHistoryId = null;
                 renderHistoryList(currentHistoryFilter);
-                pushNotification('History Cleared', 'Semua rekod History telah dipadam.', 'info', true);
+                pushNotification('History Cleared', 'All chore history has been cleared.', 'info', true);
             }
         }
 
@@ -951,7 +954,7 @@
             closeCalendarModal();
         }
 
-        // --- RENDER ---
+        // --- RENDER FUNCTIONS ---
         function renderHomeUpcoming() {
             const container = document.getElementById('home-upcoming-list');
             container.innerHTML = '';
@@ -1034,7 +1037,7 @@
             renderHistoryList(currentHistoryFilter);
         }
 
-        // --- NAV ---
+        // --- NAVIGATION ---
         function nav(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + screenId).classList.add('active');
@@ -1050,7 +1053,7 @@
             document.getElementById('sidebarOverlay').classList.toggle('open');
         }
 
-        // --- DETAIL ---
+        // --- CHORE DETAIL & COMPLETE -> HISTORY ---
         function openChoreDetailById(id) {
             const chore = chores.find(c => c.id === id);
             if (!chore) return;
@@ -1111,10 +1114,10 @@
             }
             currentHistoryFilter = 'completed';
             renderHistoryList('completed');
-            pushNotification('Chore Completed', `"${chore.title}" oleh ${chore.assignee || 'Lisa'} telah ditanda Completed dan masuk ke History.`, 'completed', true);
+            pushNotification('Chore Completed', `"${chore.title}" by ${chore.assignee || 'Lisa'} is marked Completed and added to History.`, 'completed', true);
         }
 
-        // --- ADD ---
+        // --- ADD CHORE ---
         function addNewChore() {
             const titleInput = document.getElementById('new-chore-input');
             const title = titleInput.value.trim();
@@ -1144,11 +1147,11 @@
             document.getElementById('real-date-picker').value = '';
             document.getElementById('selected-date-text').textContent = 'select date';
             document.getElementById('repeat-weekly-toggle').checked = false;
-            pushNotification('New Chore Added', `"${title}" (${displayDate}) telah ditambah ke senarai.`, 'upcoming', true);
+            pushNotification('New Chore Added', `"${title}" (${displayDate}) has been added to the list.`, 'upcoming', true);
             nav('home');
         }
 
-        // --- EDIT / DELETE ---
+        // --- EDIT & DELETE ---
         function editActiveDetail() {
             const chore = chores.find(c => c.id === activeDetailId);
             if (!chore) return;
@@ -1209,12 +1212,12 @@
                 btn.style.backgroundColor = "var(--green-btn)";
                 btn.style.color = "white";
                 const timeText = document.querySelector('#btn-reminder-time span').innerText;
-                pushNotification('Reminder Set', `Reminder untuk "${choreTitle}" telah ditetapkan (${timeText}).`, 'reminder', true);
+                pushNotification('Reminder Set', `Reminder for "${choreTitle}" has been set (${timeText}).`, 'reminder', true);
             } else {
                 btn.innerText = "Set Reminder";
                 btn.style.backgroundColor = "white";
                 btn.style.color = "black";
-                showToast(`Reminder untuk "${choreTitle}" dibatalkan.`);
+                showToast(`Reminder for "${choreTitle}" cancelled.`);
             }
         }
 
@@ -1225,7 +1228,7 @@
             else if (currentText === "1 hour before") textSpan.innerText = "One week before";
             else textSpan.innerText = "One day before";
             const chore = chores.find(c => c.id === activeDetailId);
-            pushNotification('Reminder Time Updated', `Masa peringatan untuk "${chore ? chore.title : 'Chore'}" ditukar kepada ${textSpan.innerText}.`, 'reminder', true);
+            pushNotification('Reminder Time Updated', `Reminder time for "${chore ? chore.title : 'Chore'}" changed to ${textSpan.innerText}.`, 'reminder', true);
         }
 
         function filterHistory(type, btnElement) { renderHistoryList(type); }
@@ -1247,7 +1250,7 @@
                 imgEl.src = avatarUrls[currentMember] || `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
                 imgEl.onerror = function() { this.onerror = null; this.src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`; };
             }
-            pushNotification('Auto-Rotate Triggered', 'Tugasan telah diputar secara automatik untuk minggu hadapan.', 'info', true);
+            pushNotification('Auto-Rotate Triggered', 'Chores have been automatically rotated for next week.', 'info', true);
         }
 
         function selectMember(element) {
