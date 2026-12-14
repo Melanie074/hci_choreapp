@@ -32,7 +32,7 @@
 
         h1, h2, h3, h4 { color: var(--text-black); }
         
-        /* --- HEADER & BACK BUTTON (IKON STANDARD CHEVRON) --- */
+        /* --- HEADER & BACK BUTTON --- */
         .header { display: flex; align-items: center; padding: 25px 20px 10px; font-size: 18px; font-weight: 700; position: relative; }
         .back-btn { font-size: 22px; cursor: pointer; position: absolute; left: 20px; color: #000; }
         .header-title { width: 100%; text-align: center; }
@@ -46,7 +46,7 @@
         .btn-red { background: var(--red-btn); color: white; }
 
         /* =========================================
-           --- SKRIN LOGIN (GAMBAR DAH DIPULANGKAN) --- 
+           --- SKRIN LOGIN (GAMBAR KEKAL) --- 
            ========================================= */
         #screen-login { 
             justify-content: flex-start; 
@@ -81,7 +81,6 @@
             border-top-left-radius: 20px;
         }
         
-        /* Gambar Login: Guna fail 'roommate.jpg' atau Link Adobe Stock anda */
         .login-image {
             position: absolute;
             top: 20px;
@@ -96,79 +95,15 @@
             box-shadow: -10px 0 0 #bdf3e6; 
         }
 
-        .login-title-custom { 
-            text-align: center; 
-            font-size: 28px; 
-            font-weight: 800; 
-            margin-bottom: 25px; 
-            color: #000;
-        }
-        .login-title-line { 
-            width: 100px; 
-            height: 4px; 
-            background: #00e5ff; 
-            margin: 8px auto 0; 
-        }
-
-        .login-card-custom { 
-            background: #bdf3e6; 
-            border-radius: 25px; 
-            padding: 30px 25px; 
-            margin: 0 25px 30px; 
-        }
-
-        .login-input-row { 
-            display: flex; 
-            align-items: center; 
-            border-bottom: 2px solid #000; 
-            padding-bottom: 8px; 
-            margin-bottom: 30px; 
-        }
-        .login-input-row input { 
-            background: transparent; 
-            border: none; 
-            padding: 0; 
-            margin: 0; 
-            font-size: 15px; 
-            font-weight: 700; 
-            color: #555; 
-            flex: 1;
-            outline: none;
-        }
-        .login-input-row input::placeholder { 
-            color: #6b8a7e; 
-            font-weight: 700;
-        }
-        .login-input-row i { 
-            font-size: 22px; 
-            color: #000; 
-        }
-
-        .forgot-pass-custom { 
-            text-align: center; 
-            display: block; 
-            font-size: 14px; 
-            font-weight: 700; 
-            color: #000; 
-            margin-top: 10px; 
-            cursor: pointer; 
-        }
-
-        .btn-login-neon { 
-            display: block; 
-            width: 180px; 
-            margin: 0 auto; 
-            background: #00e5ff; 
-            border: 2px solid #000; 
-            border-radius: 30px; 
-            padding: 12px; 
-            font-size: 18px; 
-            font-weight: 700; 
-            text-align: center; 
-            cursor: pointer; 
-            color: #000;
-            transition: 0.2s;
-        }
+        .login-title-custom { text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 25px; color: #000; }
+        .login-title-line { width: 100px; height: 4px; background: #00e5ff; margin: 8px auto 0; }
+        .login-card-custom { background: #bdf3e6; border-radius: 25px; padding: 30px 25px; margin: 0 25px 30px; }
+        .login-input-row { display: flex; align-items: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 30px; }
+        .login-input-row input { background: transparent; border: none; padding: 0; margin: 0; font-size: 15px; font-weight: 700; color: #555; flex: 1; outline: none; }
+        .login-input-row input::placeholder { color: #6b8a7e; font-weight: 700; }
+        .login-input-row i { font-size: 22px; color: #000; }
+        .forgot-pass-custom { text-align: center; display: block; font-size: 14px; font-weight: 700; color: #000; margin-top: 10px; cursor: pointer; }
+        .btn-login-neon { display: block; width: 180px; margin: 0 auto; background: #00e5ff; border: 2px solid #000; border-radius: 30px; padding: 12px; font-size: 18px; font-weight: 700; text-align: center; cursor: pointer; color: #000; transition: 0.2s; }
         .btn-login-neon:hover { background: #00d0e6; }
 
         /* =========================================
@@ -257,7 +192,8 @@
         .filter-btn { padding: 8px 20px; border-radius: 20px; border: 1px solid #000; background: white; font-size: 13px; font-weight: 500; cursor: pointer; }
         .filter-btn.active { background: var(--green-btn); color: white; border-color: var(--green-btn); }
         .history-list { padding: 0 20px; }
-        .history-item { display: flex; align-items: center; margin-bottom: 20px; }
+        .history-item { display: flex; align-items: center; margin-bottom: 20px; cursor: pointer; padding: 5px; border-radius: 10px; }
+        .history-item.selected { background-color: #f0fdf4; }
         .check-icon { color: var(--green-btn); font-size: 24px; margin-right: 15px; }
         .history-info { flex: 1; }
         .history-info h4 { font-size: 14px; font-weight: 600; }
@@ -279,18 +215,7 @@
         .status-btn.active { background: var(--green-btn); color: white; border-color: var(--green-btn); }
         
         .reminder-row { display: flex; gap: 15px; padding: 0 20px; }
-        .reminder-btn { 
-            flex: 1; 
-            padding: 12px; 
-            border-radius: 20px; 
-            border: 1px solid #000; 
-            background: white; 
-            font-size: 13px; 
-            text-align: center; 
-            cursor: pointer; 
-            transition: 0.2s;
-            font-weight: 500;
-        }
+        .reminder-btn { flex: 1; padding: 12px; border-radius: 20px; border: 1px solid #000; background: white; font-size: 13px; text-align: center; cursor: pointer; transition: 0.2s; font-weight: 500; }
         
         .detail-actions { position: absolute; bottom: 30px; width: 100%; display: flex; gap: 15px; padding: 0 20px; }
         .detail-actions button { flex: 1; background: white; border: 1px solid; padding: 12px; border-radius: 20px; font-weight: 500; cursor: pointer; }
@@ -342,7 +267,7 @@
                 <a onclick="nav('chores')">Chores</a>
                 <a onclick="nav('rotation')">Rotation Schedule</a>
                 <a onclick="nav('assign')">Assign Chores</a>
-                <a onclick="nav('detail')">Chore Detail</a>
+                <a onclick="openChoreDetailById('c2')">Chore Detail</a>
                 <a onclick="nav('history')">History</a>
                 <a onclick="nav('profile')">Profile</a>
             </div>
@@ -411,24 +336,7 @@
                 <span class="see-all" onclick="nav('chores')">See All ></span>
             </div>
 
-            <div id="home-upcoming-list">
-                <div class="list-item" onclick="nav('detail')">
-                    <div class="item-icon">🗑️</div>
-                    <div class="item-info">
-                        <div class="item-title">Take out rubbish</div>
-                        <div class="item-sub">Today - 8PM</div>
-                    </div>
-                    <div class="status-pill status-due">Due</div>
-                </div>
-                <div class="list-item" onclick="nav('detail')">
-                    <div class="item-icon">🧹</div>
-                    <div class="item-info">
-                        <div class="item-title">Sweep the floor</div>
-                        <div class="item-sub">Tomorrow - 9AM</div>
-                    </div>
-                    <div class="status-pill status-upcoming">Upcoming</div>
-                </div>
-            </div>
+            <div id="home-upcoming-list"></div>
 
             <div class="bottom-nav">
                 <div class="nav-item" onclick="toggleSidebar()">
@@ -453,38 +361,12 @@
         <!-- 3: CHORES -->
         <div id="screen-chores" class="screen">
             <div class="header">
-                <!-- IKON BACK STANDARD (CHEVRON) -->
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Chores</div>
                 <i class="fa-solid fa-plus" style="position:absolute; right:20px; cursor:pointer;" onclick="document.getElementById('new-chore-input').focus()"></i>
             </div>
 
-            <div class="chores-list" id="full-chores-list">
-                <div class="list-item" onclick="nav('detail')">
-                    <div class="item-icon">🗑️</div>
-                    <div class="item-info">
-                        <div class="item-title">Take out rubbish</div>
-                        <div class="item-sub">Today - 8PM</div>
-                    </div>
-                    <div class="status-pill status-due">Due</div>
-                </div>
-                <div class="list-item" onclick="nav('detail')">
-                    <div class="item-icon">🧹</div>
-                    <div class="item-info">
-                        <div class="item-title">Sweep the floor</div>
-                        <div class="item-sub">Tomorrow - 9AM</div>
-                    </div>
-                    <div class="status-pill status-upcoming">Upcoming</div>
-                </div>
-                <div class="list-item" onclick="nav('detail')">
-                    <div class="item-icon">🍽️</div>
-                    <div class="item-info">
-                        <div class="item-title">Wash the dishes</div>
-                        <div class="item-sub">Sat - 11AM</div>
-                    </div>
-                    <div class="status-pill status-weekly">Weekly</div>
-                </div>
-            </div>
+            <div class="chores-list" id="full-chores-list"></div>
 
             <div class="add-chore-section">
                 <h3>Add Chore</h3>
@@ -626,47 +508,15 @@
                 <button class="filter-btn" onclick="filterHistory('progress', this)">In Progress</button>
             </div>
 
-            <div class="history-list" id="history-list">
-                <div class="history-item" data-status="completed">
-                    <i class="fa-solid fa-circle-check check-icon"></i>
-                    <div class="history-info">
-                        <h4>Take out rubbish</h4>
-                        <p>By Jisoo</p>
-                    </div>
-                    <div class="history-date">
-                        Oct 21 2026<br>9AM
-                    </div>
-                </div>
-                <div class="history-item" data-status="completed">
-                    <i class="fa-solid fa-circle-check check-icon"></i>
-                    <div class="history-info">
-                        <h4>Take out rubbish</h4>
-                        <p>By Lisa</p>
-                    </div>
-                    <div class="history-date">
-                        Oct 20 2026<br>12PM
-                    </div>
-                </div>
-                <div class="history-item" data-status="progress">
-                    <i class="fa-solid fa-circle-check check-icon"></i>
-                    <div class="history-info">
-                        <h4>Sweep the floor</h4>
-                        <p>By Jennie</p>
-                    </div>
-                    <div class="history-date">
-                        Oct 19 2026<br>5PM
-                    </div>
-                </div>
-            </div>
+            <div class="history-list" id="history-list"></div>
 
             <div class="history-detail-card">
                 <div class="history-detail-header">Chore detail</div>
                 <div class="history-detail-body">
                     <h4 id="history-card-title">Take out rubbish</h4>
                     <div class="history-btn-row">
-                        <!-- Butang Edit & Delete di History (Berfungsi) -->
-                        <button style="border-color: #3b98ff;" onclick="editChore(this)">Edit</button>
-                        <button style="border-color: var(--red-btn);" onclick="deleteChore(this)">Delete</button>
+                        <button style="border-color: #3b98ff;" onclick="editSelectedHistory()">Edit</button>
+                        <button style="border-color: var(--red-btn);" onclick="deleteSelectedHistory()">Delete</button>
                     </div>
                 </div>
             </div>
@@ -680,10 +530,10 @@
             </div>
 
             <div class="detail-top">
-                <div class="detail-icon">🧹</div>
+                <div class="detail-icon" id="detail-screen-icon">🧹</div>
                 <div class="detail-info">
                     <h3 id="detail-screen-title">Sweep the floor</h3>
-                    <p>Due: Tomorrow , 9AM</p>
+                    <p id="detail-screen-due">Due: Tomorrow , 9AM</p>
                 </div>
             </div>
 
@@ -701,9 +551,8 @@
             </div>
 
             <div class="detail-actions">
-                <!-- Butang Edit & Delete di Detail (Berfungsi) -->
-                <button class="btn-edit" onclick="editChore(this)">Edit</button>
-                <button class="btn-delete" onclick="deleteChore(this)">Delete</button>
+                <button class="btn-edit" onclick="editActiveDetail()">Edit</button>
+                <button class="btn-delete" onclick="deleteActiveDetail()">Delete</button>
             </div>
         </div>
 
@@ -798,12 +647,130 @@
     </div>
 
     <script>
+        // ==========================================
+        // --- DATA & STATE ---
+        // ==========================================
+        let chores = [
+            { id: 'c1', title: 'Take out rubbish', icon: '🗑️', dueShort: 'Today - 8PM', dueFull: 'Due: Today , 8PM', badge: 'Due', badgeClass: 'status-due', status: 'pending', assignee: 'Jennie', loggedHistoryId: null },
+            { id: 'c2', title: 'Sweep the floor', icon: '🧹', dueShort: 'Tomorrow - 9AM', dueFull: 'Due: Tomorrow , 9AM', badge: 'Upcoming', badgeClass: 'status-upcoming', status: 'progress', assignee: 'Rose', loggedHistoryId: null },
+            { id: 'c3', title: 'Wash the dishes', icon: '🍽️', dueShort: 'Sat - 11AM', dueFull: 'Due: Sat , 11AM', badge: 'Weekly', badgeClass: 'status-weekly', status: 'pending', assignee: 'Lisa', loggedHistoryId: null }
+        ];
+
+        let historyItems = [
+            { id: 'h1', title: 'Take out rubbish', assignee: 'Jisoo', date: 'Oct 21 2026', time: '9AM', status: 'completed' },
+            { id: 'h2', title: 'Take out rubbish', assignee: 'Lisa', date: 'Oct 20 2026', time: '12PM', status: 'completed' },
+            { id: 'h3', title: 'Sweep the floor', assignee: 'Jennie', date: 'Oct 19 2026', time: '5PM', status: 'progress' }
+        ];
+
+        let activeDetail = { type: 'chore', id: 'c2' }; // default 'Sweep the floor'
+        let selectedHistoryId = 'h1'; // default 'Take out rubbish'
+        let currentHistoryFilter = 'all';
+        let detailAlreadyLoggedCompleted = false;
+
+        // ==========================================
+        // --- RENDER FUNCTIONS ---
+        // ==========================================
+        function renderHomeUpcoming() {
+            const container = document.getElementById('home-upcoming-list');
+            container.innerHTML = '';
+            // Papar 2 item pertama dari chores
+            chores.slice(0, 2).forEach(chore => {
+                const div = document.createElement('div');
+                div.className = 'list-item';
+                div.onclick = () => openChoreDetailById(chore.id);
+                div.innerHTML = `
+                    <div class="item-icon">${chore.icon}</div>
+                    <div class="item-info">
+                        <div class="item-title">${chore.title}</div>
+                        <div class="item-sub">${chore.dueShort}</div>
+                    </div>
+                    <div class="status-pill ${chore.badgeClass}">${chore.badge}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderChoresList() {
+            const container = document.getElementById('full-chores-list');
+            container.innerHTML = '';
+            if (chores.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:gray; padding:20px;">No chores available.</p>';
+                return;
+            }
+            chores.forEach(chore => {
+                const div = document.createElement('div');
+                div.className = 'list-item';
+                div.onclick = () => openChoreDetailById(chore.id);
+                div.innerHTML = `
+                    <div class="item-icon">${chore.icon}</div>
+                    <div class="item-info">
+                        <div class="item-title">${chore.title}</div>
+                        <div class="item-sub">${chore.dueShort}</div>
+                    </div>
+                    <div class="status-pill ${chore.badgeClass}">${chore.badge}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderHistoryList(filter = 'all') {
+            currentHistoryFilter = filter;
+            const container = document.getElementById('history-list');
+            container.innerHTML = '';
+
+            let filtered = historyItems;
+            if (filter === 'completed') filtered = historyItems.filter(h => h.status === 'completed');
+            if (filter === 'progress') filtered = historyItems.filter(h => h.status === 'progress');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:gray; margin-top:20px;">No records found.</p>';
+            } else {
+                filtered.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'history-item' + (item.id === selectedHistoryId ? ' selected' : '');
+                    div.onclick = () => selectHistoryItem(item.id);
+                    div.innerHTML = `
+                        <i class="fa-solid fa-circle-check check-icon"></i>
+                        <div class="history-info">
+                            <h4>${item.title}</h4>
+                            <p>By ${item.assignee}</p>
+                        </div>
+                        <div class="history-date">
+                            ${item.date}<br>${item.time}
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            // Update kad detail bawah supaya sepadan dengan item terpilih
+            const selectedItem = historyItems.find(h => h.id === selectedHistoryId);
+            document.getElementById('history-card-title').innerText = selectedItem ? selectedItem.title : 'No chore selected';
+        }
+
+        function selectHistoryItem(id) {
+            selectedHistoryId = id;
+            renderHistoryList(currentHistoryFilter);
+        }
+
+        // ==========================================
         // --- NAVIGATION ---
+        // ==========================================
         function nav(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + screenId).classList.add('active');
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('sidebarOverlay').classList.remove('open');
+            
+            if (screenId === 'history') {
+                renderHistoryList(currentHistoryFilter);
+            }
+            if (screenId === 'home') {
+                renderHomeUpcoming();
+            }
+            if (screenId === 'chores') {
+                renderChoresList();
+            }
         }
 
         function toggleSidebar() {
@@ -811,7 +778,82 @@
             document.getElementById('sidebarOverlay').classList.toggle('open');
         }
 
-        // --- LOGIK DATE PICKER ---
+        // ==========================================
+        // --- CHORE DETAIL ---
+        // ==========================================
+        function openChoreDetailById(id) {
+            const chore = chores.find(c => c.id === id);
+            if (!chore) return;
+            activeDetail = { type: 'chore', id: chore.id };
+            detailAlreadyLoggedCompleted = (chore.status === 'completed');
+
+            document.getElementById('detail-screen-title').innerText = chore.title;
+            document.getElementById('detail-screen-icon').innerText = chore.icon;
+            document.getElementById('detail-screen-due').innerText = chore.dueFull;
+
+            // Set status button aktif berdasarkan status semasa
+            document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
+            if (chore.status === 'pending') document.querySelectorAll('.status-btn')[0].classList.add('active');
+            else if (chore.status === 'progress') document.querySelectorAll('.status-btn')[1].classList.add('active');
+            else document.querySelectorAll('.status-btn')[2].classList.add('active');
+
+            nav('detail');
+        }
+
+        function changeStatus(element) {
+            document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            const statusText = element.innerText.trim().toLowerCase();
+
+            if (activeDetail.type === 'chore') {
+                const chore = chores.find(c => c.id === activeDetail.id);
+                if (!chore) return;
+
+                if (statusText === 'pending') chore.status = 'pending';
+                if (statusText === 'progress') chore.status = 'progress';
+                if (statusText === 'completed') {
+                    chore.status = 'completed';
+                    if (!detailAlreadyLoggedCompleted) {
+                        addCompletedChoreToHistory(chore);
+                        detailAlreadyLoggedCompleted = true;
+                    } else {
+                        alert('This chore is already in History.');
+                    }
+                }
+            }
+        }
+
+        function addCompletedChoreToHistory(chore) {
+            const now = new Date();
+            const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+            const dateStr = `${months[now.getMonth()]} ${now.getDate()} ${now.getFullYear()}`;
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            const timeStr = `${hours}${ampm}`;
+
+            const newId = 'h' + Date.now();
+            const newHistory = {
+                id: newId,
+                title: chore.title,
+                assignee: chore.assignee || 'Lisa',
+                date: dateStr,
+                time: timeStr,
+                status: 'completed'
+            };
+            historyItems.unshift(newHistory);
+            chore.loggedHistoryId = newId;
+            selectedHistoryId = newId;
+            renderHistoryList(currentHistoryFilter);
+            alert('Chore marked as Completed and added to History!');
+        }
+
+        // ==========================================
+        // --- ADD CHORE ---
+        // ==========================================
         function updateDateDisplay(input) {
             const displaySpan = document.querySelector('#date-display span');
             if (input.value) {
@@ -823,7 +865,6 @@
             }
         }
 
-        // --- LOGIK TAMBAH CHORE BARU ---
         function addNewChore() {
             const titleInput = document.getElementById('new-chore-input');
             const title = titleInput.value.trim();
@@ -836,9 +877,11 @@
             }
 
             let displayDate = 'Today';
+            let dueFull = 'Due: Today';
             if (dateInput) {
                 const dateObj = new Date(dateInput);
                 displayDate = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                dueFull = 'Due: ' + displayDate;
             }
 
             let statusBadge = 'Upcoming';
@@ -848,19 +891,22 @@
                 statusClass = 'status-weekly';
             }
 
-            const newItemHTML = `
-                <div class="list-item" onclick="nav('detail')">
-                    <div class="item-icon">📝</div>
-                    <div class="item-info">
-                        <div class="item-title">${title}</div>
-                        <div class="item-sub">${displayDate}</div>
-                    </div>
-                    <div class="status-pill ${statusClass}">${statusBadge}</div>
-                </div>
-            `;
+            const newChore = {
+                id: 'c' + Date.now(),
+                title: title,
+                icon: '📝',
+                dueShort: displayDate,
+                dueFull: dueFull,
+                badge: statusBadge,
+                badgeClass: statusClass,
+                status: 'pending',
+                assignee: 'Lisa',
+                loggedHistoryId: null
+            };
 
-            document.getElementById('full-chores-list').insertAdjacentHTML('afterbegin', newItemHTML);
-            document.getElementById('home-upcoming-list').insertAdjacentHTML('beforeend', newItemHTML);
+            chores.unshift(newChore);
+            renderHomeUpcoming();
+            renderChoresList();
 
             titleInput.value = '';
             document.getElementById('real-date-picker').value = '';
@@ -871,33 +917,82 @@
             nav('home');
         }
 
-        // --- LOGIK AUTO-ROTATE ---
-        let members = ['Jennie', 'Rose', 'Lisa', 'Jisoo'];
-        function rotateSchedule() {
-            let lastMember = members.pop();
-            members.unshift(lastMember);
-
-            for(let i=0; i<3; i++) {
-                let currentMember = members[i];
-                document.getElementById(`name-${i}`).innerText = currentMember;
-                document.getElementById(`avatar-${i}`).src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
+        // ==========================================
+        // --- EDIT & DELETE (BETULKAN SASARAN) ---
+        // ==========================================
+        function editActiveDetail() {
+            if (activeDetail.type === 'chore') {
+                const chore = chores.find(c => c.id === activeDetail.id);
+                if (!chore) return;
+                const newTitle = prompt("Edit Chore Title:", chore.title);
+                if (newTitle !== null && newTitle.trim() !== "") {
+                    chore.title = newTitle.trim();
+                    // Jika chore ini pernah masuk history, update history juga
+                    if (chore.loggedHistoryId) {
+                        const hist = historyItems.find(h => h.id === chore.loggedHistoryId);
+                        if (hist) hist.title = chore.title;
+                    }
+                    document.getElementById('detail-screen-title').innerText = chore.title;
+                    renderHomeUpcoming();
+                    renderChoresList();
+                    renderHistoryList(currentHistoryFilter);
+                    alert('Chore updated successfully!');
+                }
             }
-
-            alert('Tugasan telah diputar secara automatik untuk minggu hadapan!');
         }
 
-        // --- LOGIK LAIN ---
-        function selectMember(element) {
-            document.querySelectorAll('.member-row').forEach(row => row.classList.remove('selected'));
-            element.classList.add('selected');
+        function deleteActiveDetail() {
+            if (activeDetail.type === 'chore') {
+                const choreIndex = chores.findIndex(c => c.id === activeDetail.id);
+                if (choreIndex === -1) return;
+
+                const targetChore = chores[choreIndex];
+                if (confirm(`Are you sure you want to delete "${targetChore.title}"?`)) {
+                    // Buang tugasan yang betul dari senarai chores
+                    chores.splice(choreIndex, 1);
+                    // Jika ia ada rekod history yang dipautkan, buang juga supaya konsisten
+                    if (targetChore.loggedHistoryId) {
+                        historyItems = historyItems.filter(h => h.id !== targetChore.loggedHistoryId);
+                        if (selectedHistoryId === targetChore.loggedHistoryId) {
+                            selectedHistoryId = historyItems.length ? historyItems[0].id : null;
+                        }
+                    }
+                    renderHomeUpcoming();
+                    renderChoresList();
+                    renderHistoryList(currentHistoryFilter);
+                    alert(`"${targetChore.title}" deleted successfully!`);
+                    nav('chores');
+                }
+            }
         }
 
-        function changeStatus(element) {
-            document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
-            element.classList.add('active');
+        function editSelectedHistory() {
+            const item = historyItems.find(h => h.id === selectedHistoryId);
+            if (!item) return alert('No record selected.');
+            const newTitle = prompt("Edit Chore Title:", item.title);
+            if (newTitle !== null && newTitle.trim() !== "") {
+                item.title = newTitle.trim();
+                renderHistoryList(currentHistoryFilter);
+                alert('History record updated successfully!');
+            }
         }
 
-        // --- LOGIK BUTANG REMINDER YANG BERFUNGSI ---
+        function deleteSelectedHistory() {
+            const item = historyItems.find(h => h.id === selectedHistoryId);
+            if (!item) return alert('No record selected.');
+            if (confirm(`Are you sure you want to delete "${item.title}" (By ${item.assignee}) from History?`)) {
+                const deletedTitle = item.title;
+                historyItems = historyItems.filter(h => h.id !== selectedHistoryId);
+                // Pilih item pertama yang tinggal sebagai pilihan semasa
+                selectedHistoryId = historyItems.length ? historyItems[0].id : null;
+                renderHistoryList(currentHistoryFilter);
+                alert(`"${deletedTitle}" deleted from History!`);
+            }
+        }
+
+        // ==========================================
+        // --- LOGIK LAIN (KEKAL) ---
+        // ==========================================
         function toggleReminder(btn) {
             if(btn.innerText === "Set Reminder") {
                 btn.innerText = "Reminder Set";
@@ -913,79 +1008,40 @@
         function changeReminderTime(btn) {
             const textSpan = btn.querySelector('span');
             let currentText = textSpan.innerText;
-            
-            if (currentText === "One day before") {
-                textSpan.innerText = "1 hour before";
-            } else if (currentText === "1 hour before") {
-                textSpan.innerText = "One week before";
-            } else {
-                textSpan.innerText = "One day before";
-            }
+            if (currentText === "One day before") textSpan.innerText = "1 hour before";
+            else if (currentText === "1 hour before") textSpan.innerText = "One week before";
+            else textSpan.innerText = "One day before";
         }
 
         function filterHistory(type, btnElement) {
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
             btnElement.classList.add('active');
-
-            const items = document.querySelectorAll('.history-item');
-            items.forEach(item => {
-                const status = item.getAttribute('data-status');
-                if (type === 'all') {
-                    item.style.display = 'flex';
-                } else if (type === 'completed' && status === 'completed') {
-                    item.style.display = 'flex';
-                } else if (type === 'progress' && status === 'progress') {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
+            renderHistoryList(type);
         }
 
-        // ==========================================
-        // --- FUNGSI EDIT DAN DELETE (BERFUNGSI) ---
-        // ==========================================
-
-        // Fungsi untuk Edit Tugasan
-        function editChore(button) {
-            let titleElement;
-            // Semak sama ada butang ditekan di skrin History atau skrin Chore Detail
-            if (button.closest('.history-detail-card')) {
-                titleElement = button.closest('.history-detail-card').querySelector('h4');
-            } else {
-                titleElement = document.querySelector('.detail-info h3');
+        let members = ['Jennie', 'Rose', 'Lisa', 'Jisoo'];
+        function rotateSchedule() {
+            let lastMember = members.pop();
+            members.unshift(lastMember);
+            for(let i=0; i<3; i++) {
+                let currentMember = members[i];
+                document.getElementById(`name-${i}`).innerText = currentMember;
+                document.getElementById(`avatar-${i}`).src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
             }
-
-            let currentTitle = titleElement.innerText;
-            let newTitle = prompt("Edit Chore Title:", currentTitle);
-            
-            // Jika pengguna taip nama baru dan tekan OK
-            if (newTitle !== null && newTitle.trim() !== "") {
-                titleElement.innerText = newTitle;
-                alert("Chore updated successfully!");
-            }
+            alert('Tugasan telah diputar secara automatik untuk minggu hadapan!');
         }
 
-        // Fungsi untuk Delete Tugasan
-        function deleteChore(button) {
-            let confirmDelete = confirm("Are you sure you want to delete this chore?");
-            
-            if (confirmDelete) {
-                // Jika butang Delete ditekan di skrin Chore Detail
-                if (button.closest('.detail-actions')) {
-                    alert("Chore deleted successfully!");
-                    nav('history'); // Kembali ke History selepas padam
-                } 
-                // Jika butang Delete ditekan di dalam History Card
-                else if (button.closest('.history-detail-card')) {
-                    let historyList = document.getElementById('history-list');
-                    if (historyList.firstElementChild) {
-                        historyList.firstElementChild.remove(); // Buang item pertama dari senarai
-                    }
-                    alert("Record deleted successfully!");
-                }
-            }
+        function selectMember(element) {
+            document.querySelectorAll('.member-row').forEach(row => row.classList.remove('selected'));
+            element.classList.add('selected');
         }
+
+        // Init render masa mula
+        window.onload = function() {
+            renderHomeUpcoming();
+            renderChoresList();
+            renderHistoryList('all');
+        };
     </script>
 </body>
 </html>
