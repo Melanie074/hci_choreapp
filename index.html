@@ -24,7 +24,6 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
         
-        /* Body: Latar belakang & pusatkan telefon */
         body { 
             background-color: #e5e5e5; 
             display: flex; 
@@ -36,7 +35,6 @@
             padding: 10px;
         }
         
-        /* Saiz telefon yang muat di laptop (90vh) dan telefon sebenar */
         .app-container { 
             width: 100%; 
             max-width: 390px; 
@@ -148,20 +146,11 @@
         .form-label { font-size: 13px; font-weight: 600; margin-bottom: 5px; display: block; }
         .date-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
         
-        /* --- FIX: DATE PICKER UNTUK LAPTOP & MOBILE --- */
-        .date-wrapper { position: relative; width: 55%; cursor: pointer; z-index: 2; }
-        .date-input { display: flex; align-items: center; background: var(--mint); padding: 12px 15px; border-radius: 15px; font-size: 14px; cursor: pointer; width: 100%; pointer-events: none; }
+        /* --- DATE INPUT (CUSTOM MODAL TRIGGER) --- */
+        .date-wrapper { width: 55%; }
+        .date-input { display: flex; align-items: center; background: var(--mint); padding: 12px 15px; border-radius: 15px; font-size: 14px; cursor: pointer; width: 100%; }
         .date-input i { margin-right: 10px; }
-        .real-date-picker { 
-            position: absolute; 
-            top: 0; left: 0; 
-            width: 100%; height: 100%; 
-            opacity: 0; 
-            cursor: pointer; 
-            margin: 0; 
-            z-index: 5;
-            border: none;
-        }
+        .real-date-picker { display: none; }
         
         .toggle-row { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; width: 40%; }
         .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
@@ -265,12 +254,103 @@
         .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #ddd; font-size: 14px; font-weight: 500; cursor: pointer; color: #000; }
         .menu-item i { font-size: 18px; color: #000; }
         .logout-container { padding: 20px; position: absolute; bottom: 0; width: 100%; background: #fff; }
+
+        /* =========================================
+           --- CUSTOM CALENDAR MODAL (UNTUK LAPTOP & PHONE) ---
+           ========================================= */
+        .calendar-modal-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            padding: 20px;
+        }
+        .calendar-modal-overlay.open { display: flex; }
+        .calendar-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 320px;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid #000;
+        }
+        .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .cal-nav-btn {
+            background: var(--mint);
+            border: 1px solid #000;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+        .cal-day-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-gray);
+            padding: 6px 0;
+        }
+        .cal-day {
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .cal-day:hover { background: var(--mint); }
+        .cal-day.empty { cursor: default; }
+        .cal-day.today { border: 1px solid var(--green-btn); font-weight: 700; }
+        .cal-day.selected { background: var(--green-btn); color: white; font-weight: 700; }
+        .cal-close-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #000;
+            background: var(--mint);
+            font-weight: 600;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
     <div class="app-container">
         
+        <!-- CUSTOM CALENDAR MODAL -->
+        <div class="calendar-modal-overlay" id="calendarModalOverlay" onclick="closeCalendarModal(event)">
+            <div class="calendar-modal" onclick="event.stopPropagation()">
+                <div class="cal-header">
+                    <button class="cal-nav-btn" onclick="changeCalendarMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span id="cal-month-year">Month Year</span>
+                    <button class="cal-nav-btn" onclick="changeCalendarMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="cal-grid" id="cal-grid">
+                    <!-- Diisi oleh JS -->
+                </div>
+                <button class="cal-close-btn" onclick="closeCalendarModal()">Cancel</button>
+            </div>
+        </div>
+
         <!-- SIDEBAR -->
         <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
         <div class="sidebar" id="sidebar">
@@ -389,12 +469,12 @@
                 <input type="text" id="new-chore-input" placeholder="e.g clean toilet">
                 
                 <div class="date-row">
-                    <!-- Klik di mana-mana bahagian wrapper akan buka kalendar -->
-                    <div class="date-wrapper" onclick="openDatePicker(event)">
+                    <!-- Bila klik, buka custom calendar modal -->
+                    <div class="date-wrapper" onclick="openCalendarModal()">
                         <div class="date-input" id="date-display">
-                            <i class="fa-regular fa-calendar"></i> <span>select date</span>
+                            <i class="fa-regular fa-calendar"></i> <span id="selected-date-text">select date</span>
                         </div>
-                        <input type="date" class="real-date-picker" id="real-date-picker" onchange="updateDateDisplay(this)" onclick="openDatePicker(event)">
+                        <input type="date" class="real-date-picker" id="real-date-picker">
                     </div>
 
                     <div class="toggle-row">
@@ -683,39 +763,83 @@
         let currentHistoryFilter = 'completed';
 
         // ==========================================
-        // --- FUNGSI DATE PICKER (LAPTOP & MOBILE) ---
+        // --- CUSTOM CALENDAR MODAL (LAPTOP & PHONE) ---
         // ==========================================
-        function openDatePicker(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+        let calCurrentDate = new Date();
+        let selectedDateISO = '';
+
+        function openCalendarModal() {
             const picker = document.getElementById('real-date-picker');
-            if (!picker) return;
-            
-            // Guna showPicker() untuk buka kalendar serta-merta di Chrome/Edge/Firefox laptop
-            if (typeof picker.showPicker === 'function') {
-                try {
-                    picker.showPicker();
-                } catch (err) {
-                    picker.focus();
-                    picker.click();
-                }
+            if (picker.value) {
+                calCurrentDate = new Date(picker.value + 'T00:00:00');
             } else {
-                picker.focus();
-                picker.click();
+                calCurrentDate = new Date();
+            }
+            renderCalendar();
+            document.getElementById('calendarModalOverlay').classList.add('open');
+        }
+
+        function closeCalendarModal(e) {
+            if (e && e.target !== document.getElementById('calendarModalOverlay')) return;
+            document.getElementById('calendarModalOverlay').classList.remove('open');
+        }
+
+        function changeCalendarMonth(delta) {
+            calCurrentDate.setMonth(calCurrentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+            const year = calCurrentDate.getFullYear();
+            const month = calCurrentDate.getMonth();
+            document.getElementById('cal-month-year').innerText = `${monthNames[month]} ${year}`;
+
+            const grid = document.getElementById('cal-grid');
+            grid.innerHTML = '';
+
+            // Day names
+            ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => {
+                const div = document.createElement('div');
+                div.className = 'cal-day-name';
+                div.innerText = d;
+                grid.appendChild(div);
+            });
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'cal-day empty';
+                grid.appendChild(empty);
+            }
+
+            const today = new Date();
+            const pickerValue = document.getElementById('real-date-picker').value;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'cal-day';
+                dayDiv.innerText = day;
+
+                const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+                if (iso === pickerValue) dayDiv.classList.add('selected');
+                if (year === today.getFullYear() && month === today.getMonth() && day === today.getDate()) {
+                    dayDiv.classList.add('today');
+                }
+
+                dayDiv.onclick = () => selectCalendarDate(iso);
+                grid.appendChild(dayDiv);
             }
         }
 
-        function updateDateDisplay(input) {
-            const displaySpan = document.querySelector('#date-display span');
-            if (input.value) {
-                const dateObj = new Date(input.value);
-                const options = { month: 'short', day: 'numeric', year: 'numeric' };
-                displaySpan.textContent = dateObj.toLocaleDateString('en-US', options);
-            } else {
-                displaySpan.textContent = 'select date';
-            }
+        function selectCalendarDate(isoDate) {
+            document.getElementById('real-date-picker').value = isoDate;
+            const dateObj = new Date(isoDate + 'T00:00:00');
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            document.getElementById('selected-date-text').textContent = dateObj.toLocaleDateString('en-US', options);
+            closeCalendarModal();
         }
 
         // ==========================================
@@ -937,7 +1061,7 @@
             let displayDate = 'Today';
             let dueFull = 'Due: Today';
             if (dateInput) {
-                const dateObj = new Date(dateInput);
+                const dateObj = new Date(dateInput + 'T00:00:00');
                 displayDate = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
                 dueFull = 'Due: ' + displayDate;
             }
@@ -967,7 +1091,7 @@
 
             titleInput.value = '';
             document.getElementById('real-date-picker').value = '';
-            document.querySelector('#date-display span').textContent = 'select date';
+            document.getElementById('selected-date-text').textContent = 'select date';
             document.getElementById('repeat-weekly-toggle').checked = false;
 
             alert('New chore added successfully!');
