@@ -329,6 +329,106 @@
             font-weight: 600;
             cursor: pointer;
         }
+
+        /* =========================================
+           --- SETTINGS MODAL ---
+           ========================================= */
+        .settings-modal-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 60;
+            padding: 18px;
+        }
+        .settings-modal-overlay.open { display: flex; }
+        .settings-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 330px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid #000;
+        }
+        .settings-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .settings-modal-header h3 { font-size: 18px; font-weight: 700; }
+        .settings-close-x {
+            font-size: 20px;
+            cursor: pointer;
+            color: #000;
+            background: var(--mint);
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            border: 1px solid #000;
+        }
+        .settings-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-gray);
+            margin: 12px 0 6px;
+            text-transform: uppercase;
+        }
+        .settings-row-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .settings-input-group { margin-bottom: 10px; }
+        .settings-input-group label { font-size: 12px; font-weight: 600; color: var(--text-gray); display: block; margin-bottom: 4px; }
+        .settings-input-group input { padding: 10px 12px; font-size: 13px; margin-bottom: 0; }
+        .settings-clear-btn {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 5px;
+            border-radius: 20px;
+            border: 1px solid var(--red-btn);
+            background: white;
+            color: var(--red-btn);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .settings-info-box {
+            background: #f4fbf4;
+            border: 1px solid var(--green-light);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 11px;
+            color: #333;
+            margin: 10px 0 15px;
+            line-height: 1.5;
+        }
+        .settings-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .settings-actions button {
+            flex: 1;
+            padding: 11px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .settings-save-btn { background: var(--green-btn); color: white; border: none; }
+        .settings-cancel-btn { background: var(--mint); color: #000; border: 1px solid #000; }
     </style>
 </head>
 <body>
@@ -345,6 +445,65 @@
                 </div>
                 <div class="cal-grid" id="cal-grid"></div>
                 <button class="cal-close-btn" onclick="closeCalendarModal()">Cancel</button>
+            </div>
+        </div>
+
+        <!-- SETTINGS MODAL -->
+        <div class="settings-modal-overlay" id="settingsModalOverlay" onclick="closeSettingsModal(event)">
+            <div class="settings-modal" onclick="event.stopPropagation()">
+                <div class="settings-modal-header">
+                    <h3><i class="fa-solid fa-gear"></i> Settings</h3>
+                    <div class="settings-close-x" onclick="closeSettingsModal()"><i class="fa-solid fa-xmark"></i></div>
+                </div>
+
+                <div class="settings-section-title">Account Settings</div>
+                <div class="settings-input-group">
+                    <label>Display Name</label>
+                    <input type="text" id="setting-username" value="Lisa">
+                </div>
+                <div class="settings-input-group">
+                    <label>Email</label>
+                    <input type="email" id="setting-email" value="lisa@gmail.com">
+                </div>
+
+                <div class="settings-section-title">Notifications & Rotation</div>
+                <div class="settings-row-toggle">
+                    <span>Push Notifications</span>
+                    <label class="switch">
+                        <input type="checkbox" id="setting-notif" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row-toggle">
+                    <span>Auto-rotate Weekly</span>
+                    <label class="switch">
+                        <input type="checkbox" id="setting-autorotate" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="settings-row-toggle">
+                    <span>Default Reminder Alerts</span>
+                    <label class="switch">
+                        <input type="checkbox" id="setting-reminder" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-section-title">Data Management</div>
+                <button class="settings-clear-btn" onclick="clearAllHistoryFromSettings()">
+                    <i class="fa-solid fa-trash-can"></i> Clear All Chore History
+                </button>
+
+                <div class="settings-info-box">
+                    <strong>Chore App</strong> v1.0.0<br>
+                    HCI Assignment — KMK3323 Task 3<br>
+                    Household: Ike Village (4 Members)
+                </div>
+
+                <div class="settings-actions">
+                    <button class="settings-cancel-btn" onclick="closeSettingsModal()">Cancel</button>
+                    <button class="settings-save-btn" onclick="saveSettings()">Save Changes</button>
+                </div>
             </div>
         </div>
 
@@ -399,7 +558,7 @@
             <div class="home-header" onclick="toggleSidebar()">
                 <div>
                     <div class="greeting">Good Evening,</div>
-                    <div class="username">Lisa</div>
+                    <div class="username" id="home-username">Lisa</div>
                 </div>
                 <i class="fa-regular fa-bell bell-icon" onclick="event.stopPropagation(); alert('No new notifications.')"></i>
             </div>
@@ -521,7 +680,6 @@
                 </div>
                 <div class="member-row" onclick="selectMember(this)">
                     <div class="custom-radio"></div>
-                    <!-- JISOO DENGAN LINK TERUS -->
                     <img src="https://i.pinimg.com/736x/77/4f/19/774f194b1c006344e34e31b661588c61.jpg" class="member-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jisoo&background=333&color=fff';">
                     <div class="member-name">Jisoo</div>
                 </div>
@@ -687,13 +845,14 @@
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Profile</div>
-                <i class="fa-solid fa-gear settings-icon" onclick="alert('Settings opened')"></i>
+                <!-- IKON GEAR BUKA SETTINGS MODAL -->
+                <i class="fa-solid fa-gear settings-icon" onclick="openSettingsModal()"></i>
             </div>
 
             <div class="profile-top">
                 <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 5px;" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Lisa&background=333&color=fff';">
-                <h3>Lisa</h3>
-                <p>lisa@gmail.com</p>
+                <h3 id="profile-name">Lisa</h3>
+                <p id="profile-email">lisa@gmail.com</p>
             </div>
 
             <div class="members-section">
@@ -715,7 +874,6 @@
                         <span>Lisa</span>
                     </div>
                     <div class="member-grid-item" onclick="alert('Jisoo profile')">
-                        <!-- JISOO DENGAN LINK TERUS -->
                         <img src="https://i.pinimg.com/736x/77/4f/19/774f194b1c006344e34e31b661588c61.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jisoo&background=333&color=fff';">
                         <span>Jisoo</span>
                     </div>
@@ -723,11 +881,11 @@
             </div>
 
             <div class="menu-list">
-                <div class="menu-item" onclick="alert('Notification Settings')">
+                <div class="menu-item" onclick="openSettingsModal()">
                     <i class="fa-regular fa-bell"></i>
                     <span>Notification Settings</span>
                 </div>
-                <div class="menu-item" onclick="alert('About App v1.0')">
+                <div class="menu-item" onclick="alert('About App v1.0 — HCI Task 3')">
                     <i class="fa-solid fa-circle-info"></i>
                     <span>About</span>
                 </div>
@@ -759,6 +917,50 @@
         let activeDetailId = 'c2';
         let selectedHistoryId = null;
         let currentHistoryFilter = 'completed';
+
+        // ==========================================
+        // --- SETTINGS MODAL FUNCTIONS ---
+        // ==========================================
+        function openSettingsModal() {
+            // Sinkronkan nilai semasa ke dalam input modal
+            document.getElementById('setting-username').value = document.getElementById('profile-name').innerText;
+            document.getElementById('setting-email').value = document.getElementById('profile-email').innerText;
+            document.getElementById('settingsModalOverlay').classList.add('open');
+        }
+
+        function closeSettingsModal(e) {
+            if (e && e.target !== document.getElementById('settingsModalOverlay')) return;
+            document.getElementById('settingsModalOverlay').classList.remove('open');
+        }
+
+        function saveSettings() {
+            const newName = document.getElementById('setting-username').value.trim();
+            const newEmail = document.getElementById('setting-email').value.trim();
+            const notifOn = document.getElementById('setting-notif').checked;
+            const autoRotateOn = document.getElementById('setting-autorotate').checked;
+            const reminderOn = document.getElementById('setting-reminder').checked;
+
+            if (newName) {
+                document.getElementById('profile-name').innerText = newName;
+                document.getElementById('home-username').innerText = newName;
+            }
+            if (newEmail) {
+                document.getElementById('profile-email').innerText = newEmail;
+            }
+
+            const summary = `Settings saved!\nName: ${newName || 'Lisa'}\nEmail: ${newEmail || 'lisa@gmail.com'}\nNotifications: ${notifOn ? 'ON' : 'OFF'}\nAuto-Rotate: ${autoRotateOn ? 'ON' : 'OFF'}\nReminder Alerts: ${reminderOn ? 'ON' : 'OFF'}`;
+            alert(summary);
+            closeSettingsModal();
+        }
+
+        function clearAllHistoryFromSettings() {
+            if (confirm('Are you sure you want to clear ALL chore history?')) {
+                historyItems = [];
+                selectedHistoryId = null;
+                renderHistoryList(currentHistoryFilter);
+                alert('All chore history has been cleared!');
+            }
+        }
 
         // ==========================================
         // --- CUSTOM CALENDAR MODAL ---
@@ -1078,7 +1280,7 @@
                 badge: statusBadge,
                 badgeClass: statusClass,
                 status: 'pending',
-                assignee: 'Lisa'
+                assignee: document.getElementById('profile-name').innerText || 'Lisa'
             };
 
             chores.unshift(newChore);
