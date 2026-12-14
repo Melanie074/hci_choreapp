@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- GLOBAL STYLES & COLORS --- */
         :root {
             --mint: #c4f3e5;
             --green-btn: #17b854;
@@ -64,7 +63,6 @@
 
         h1, h2, h3, h4 { color: var(--text-black); }
         
-        /* --- HEADER & BACK BUTTON --- */
         .header { display: flex; align-items: center; padding: 25px 20px 10px; font-size: 18px; font-weight: 700; position: relative; }
         .back-btn { font-size: 22px; cursor: pointer; position: absolute; left: 20px; color: #000; }
         .header-title { width: 100%; text-align: center; }
@@ -386,7 +384,7 @@
                 <div class="settings-info-box">
                     <strong>Chore App</strong> v1.0.0<br>
                     HCI Assignment — KMK3323 Task 3<br>
-                    Household: Ike Village (4 Members)
+                    Household: <span id="settings-household-name">Ike Village</span> (4 Members)
                 </div>
                 <div class="settings-actions">
                     <button class="settings-cancel-btn" onclick="closeSettingsModal()">Cancel</button>
@@ -467,7 +465,7 @@
             <div class="household-card" onclick="nav('create-house')">
                 <div class="house-icon">🏠</div>
                 <div class="household-info">
-                    <h3>Ike Village</h3>
+                    <h3 id="home-household-name">Ike Village</h3>
                     <p>4 Member</p>
                 </div>
                 <i class="fa-solid fa-chevron-right"></i>
@@ -665,7 +663,7 @@
             </div>
             <div class="create-form">
                 <label class="form-label">Household name</label>
-                <input type="text" value="Ike Village" style="font-weight: 700; font-size: 18px;">
+                <input type="text" id="household-name-input" value="Ike Village" style="font-weight: 700; font-size: 18px;" oninput="updateHouseholdName(this.value)">
                 <label class="form-label" style="margin-top: 15px;">Invite by email</label>
                 <div class="invite-row">
                     <input type="email" placeholder="e.g sam@gmail.com">
@@ -734,6 +732,28 @@
 
     <script>
         const JISOO_AVATAR_URL = 'https://i.pinimg.com/736x/77/4f/19/774f194b1c006344e34e31b661588c61.jpg';
+
+        // --- HOUSEHOLD NAME (SYNC ACROSS SCREENS) ---
+        let householdName = localStorage.getItem('householdName') || 'Ike Village';
+
+        function updateHouseholdName(newName) {
+            householdName = newName.trim() || 'Ike Village';
+            localStorage.setItem('householdName', householdName);
+            const homeEl = document.getElementById('home-household-name');
+            if (homeEl) homeEl.innerText = householdName;
+            const settingsEl = document.getElementById('settings-household-name');
+            if (settingsEl) settingsEl.innerText = householdName;
+        }
+
+        function loadHouseholdName() {
+            householdName = localStorage.getItem('householdName') || 'Ike Village';
+            const input = document.getElementById('household-name-input');
+            if (input) input.value = householdName;
+            const homeEl = document.getElementById('home-household-name');
+            if (homeEl) homeEl.innerText = householdName;
+            const settingsEl = document.getElementById('settings-household-name');
+            if (settingsEl) settingsEl.innerText = householdName;
+        }
 
         let chores = [
             { id: 'c1', title: 'Take out rubbish', icon: '🗑️', dueShort: 'Today - 8PM', dueFull: 'Due: Today , 8PM', badge: 'Due', badgeClass: 'status-due', status: 'pending', assignee: 'Jennie' },
@@ -1264,6 +1284,7 @@
             renderHistoryList('completed');
             updateBellBadge();
             renderNotificationsList();
+            loadHouseholdName();
         };
     </script>
 </body>
