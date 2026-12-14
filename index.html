@@ -110,7 +110,25 @@
         .home-header { padding: 30px 20px 10px; display: flex; justify-content: space-between; align-items: flex-start; cursor: pointer;}
         .greeting { font-size: 14px; font-weight: 700; color: #00d2d3; }
         .username { font-family: 'Caveat', cursive; font-size: 36px; line-height: 1; margin-top: 5px; }
-        .bell-icon { font-size: 22px; }
+        
+        /* Bell + Badge */
+        .bell-wrapper { position: relative; }
+        .bell-icon { font-size: 22px; cursor: pointer; }
+        .bell-badge {
+            position: absolute;
+            top: -6px; right: -8px;
+            background: var(--red-btn);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px; height: 18px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center; align-items: center;
+            padding: 0 4px;
+        }
+        .bell-badge.show { display: flex; }
+
         .household-card { background: var(--mint); border-radius: 20px; margin: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;}
         .house-icon { font-size: 40px; }
         .household-info h3 { font-size: 18px; font-weight: 600; }
@@ -258,183 +276,111 @@
            --- CUSTOM CALENDAR MODAL ---
            ========================================= */
         .calendar-modal-overlay {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.45);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 50;
-            padding: 20px;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 50; padding: 20px;
         }
         .calendar-modal-overlay.open { display: flex; }
-        .calendar-modal {
-            background: #ffffff;
-            width: 100%;
-            max-width: 320px;
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            border: 2px solid #000;
-        }
-        .cal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            font-weight: 700;
-            font-size: 16px;
-        }
-        .cal-nav-btn {
-            background: var(--mint);
-            border: 1px solid #000;
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-weight: 700;
-            display: flex; justify-content: center; align-items: center;
-        }
-        .cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-            text-align: center;
-        }
-        .cal-day-name {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-gray);
-            padding: 6px 0;
-        }
-        .cal-day {
-            padding: 8px 0;
-            font-size: 13px;
-            font-weight: 500;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.15s;
-        }
+        .calendar-modal { background: #ffffff; width: 100%; max-width: 320px; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 2px solid #000; }
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: 700; font-size: 16px; }
+        .cal-nav-btn { background: var(--mint); border: 1px solid #000; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; display: flex; justify-content: center; align-items: center; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-day-name { font-size: 11px; font-weight: 700; color: var(--text-gray); padding: 6px 0; }
+        .cal-day { padding: 8px 0; font-size: 13px; font-weight: 500; border-radius: 8px; cursor: pointer; transition: 0.15s; }
         .cal-day:hover { background: var(--mint); }
         .cal-day.empty { cursor: default; }
         .cal-day.today { border: 1px solid var(--green-btn); font-weight: 700; }
         .cal-day.selected { background: var(--green-btn); color: white; font-weight: 700; }
-        .cal-close-btn {
-            margin-top: 15px;
-            width: 100%;
-            padding: 10px;
-            border-radius: 20px;
-            border: 1px solid #000;
-            background: var(--mint);
-            font-weight: 600;
-            cursor: pointer;
-        }
+        .cal-close-btn { margin-top: 15px; width: 100%; padding: 10px; border-radius: 20px; border: 1px solid #000; background: var(--mint); font-weight: 600; cursor: pointer; }
 
         /* =========================================
            --- SETTINGS MODAL ---
            ========================================= */
         .settings-modal-overlay {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.45);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 60;
-            padding: 18px;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 60; padding: 18px;
         }
         .settings-modal-overlay.open { display: flex; }
-        .settings-modal {
-            background: #ffffff;
-            width: 100%;
-            max-width: 330px;
-            max-height: 85vh;
-            overflow-y: auto;
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            border: 2px solid #000;
-        }
-        .settings-modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
+        .settings-modal { background: #ffffff; width: 100%; max-width: 330px; max-height: 85vh; overflow-y: auto; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 2px solid #000; }
+        .settings-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .settings-modal-header h3 { font-size: 18px; font-weight: 700; }
-        .settings-close-x {
-            font-size: 20px;
-            cursor: pointer;
-            color: #000;
-            background: var(--mint);
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            border: 1px solid #000;
-        }
-        .settings-section-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-gray);
-            margin: 12px 0 6px;
-            text-transform: uppercase;
-        }
-        .settings-row-toggle {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-            font-size: 13px;
-            font-weight: 500;
-        }
+        .settings-close-x { font-size: 20px; cursor: pointer; color: #000; background: var(--mint); width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 1px solid #000; }
+        .settings-section-title { font-size: 12px; font-weight: 700; color: var(--text-gray); margin: 12px 0 6px; text-transform: uppercase; }
+        .settings-row-toggle { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 13px; font-weight: 500; }
         .settings-input-group { margin-bottom: 10px; }
         .settings-input-group label { font-size: 12px; font-weight: 600; color: var(--text-gray); display: block; margin-bottom: 4px; }
         .settings-input-group input { padding: 10px 12px; font-size: 13px; margin-bottom: 0; }
-        .settings-clear-btn {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0 5px;
-            border-radius: 20px;
-            border: 1px solid var(--red-btn);
-            background: white;
-            color: var(--red-btn);
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .settings-info-box {
-            background: #f4fbf4;
-            border: 1px solid var(--green-light);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 11px;
-            color: #333;
-            margin: 10px 0 15px;
-            line-height: 1.5;
-        }
-        .settings-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .settings-actions button {
-            flex: 1;
-            padding: 11px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+        .settings-clear-btn { width: 100%; padding: 10px; margin: 10px 0 5px; border-radius: 20px; border: 1px solid var(--red-btn); background: white; color: var(--red-btn); font-weight: 600; font-size: 13px; cursor: pointer; }
+        .settings-info-box { background: #f4fbf4; border: 1px solid var(--green-light); border-radius: 12px; padding: 10px 12px; font-size: 11px; color: #333; margin: 10px 0 15px; line-height: 1.5; }
+        .settings-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .settings-actions button { flex: 1; padding: 11px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
         .settings-save-btn { background: var(--green-btn); color: white; border: none; }
         .settings-cancel-btn { background: var(--mint); color: #000; border: 1px solid #000; }
+
+        /* =========================================
+           --- NOTIFICATION CENTER MODAL ---
+           ========================================= */
+        .notif-modal-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 70; padding: 18px;
+        }
+        .notif-modal-overlay.open { display: flex; }
+        .notif-modal {
+            background: #ffffff; width: 100%; max-width: 340px; max-height: 80vh; overflow-y: auto;
+            border-radius: 20px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); border: 2px solid #000;
+        }
+        .notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .notif-header h3 { font-size: 16px; font-weight: 700; }
+        .notif-item {
+            display: flex; gap: 10px; padding: 10px; border-radius: 12px; background: #f4fbf4;
+            border: 1px solid #d4f3d4; margin-bottom: 8px; font-size: 12px; line-height: 1.4;
+        }
+        .notif-item.unread { background: #e6faee; border-color: var(--green-btn); }
+        .notif-item i { color: var(--green-btn); font-size: 16px; margin-top: 2px; }
+        .notif-item strong { display: block; font-size: 13px; color: #000; }
+        .notif-item small { color: var(--text-gray); font-size: 10px; }
+        .notif-empty { text-align: center; color: var(--text-gray); font-size: 12px; padding: 20px 0; }
+        .notif-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .notif-actions button {
+            flex: 1; padding: 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer;
+            border: 1px solid #000; background: var(--mint);
+        }
+        .notif-actions button.primary { background: var(--green-btn); color: white; border-color: var(--green-btn); }
+
+        /* =========================================
+           --- TOAST BANNER (IN-APP ALERT) ---
+           ========================================= */
+        .toast-banner {
+            position: absolute;
+            top: 12px; left: 50%; transform: translateX(-50%) translateY(-100px);
+            width: 90%; max-width: 340px;
+            background: #1e293b; color: white;
+            padding: 12px 14px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            font-size: 12px;
+            z-index: 80;
+            display: flex; align-items: center; gap: 10px;
+            transition: transform 0.35s ease;
+            border-left: 5px solid var(--green-btn);
+        }
+        .toast-banner.show { transform: translateX(-50%) translateY(0); }
+        .toast-banner i { font-size: 18px; color: #73e8e8; }
+        .toast-banner button {
+            margin-left: auto; background: transparent; border: none; color: #fff; font-size: 14px; cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
     <div class="app-container">
         
+        <!-- TOAST BANNER -->
+        <div class="toast-banner" id="toastBanner">
+            <i class="fa-solid fa-bell"></i>
+            <div id="toastMessage" style="flex:1;">Reminder!</div>
+            <button onclick="hideToast()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
         <!-- CUSTOM CALENDAR MODAL -->
         <div class="calendar-modal-overlay" id="calendarModalOverlay" onclick="closeCalendarModal(event)">
             <div class="calendar-modal" onclick="event.stopPropagation()">
@@ -507,6 +453,21 @@
             </div>
         </div>
 
+        <!-- NOTIFICATION CENTER MODAL -->
+        <div class="notif-modal-overlay" id="notifModalOverlay" onclick="closeNotifModal(event)">
+            <div class="notif-modal" onclick="event.stopPropagation()">
+                <div class="notif-header">
+                    <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+                    <div class="settings-close-x" onclick="closeNotifModal()"><i class="fa-solid fa-xmark"></i></div>
+                </div>
+                <div id="notif-list-container"></div>
+                <div class="notif-actions">
+                    <button onclick="requestBrowserNotifPermission()">Enable System Alert</button>
+                    <button class="primary" onclick="markAllNotificationsRead()">Mark All Read</button>
+                </div>
+            </div>
+        </div>
+
         <!-- SIDEBAR -->
         <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
         <div class="sidebar" id="sidebar">
@@ -560,7 +521,10 @@
                     <div class="greeting">Good Evening,</div>
                     <div class="username" id="home-username">Lisa</div>
                 </div>
-                <i class="fa-regular fa-bell bell-icon" onclick="event.stopPropagation(); alert('No new notifications.')"></i>
+                <div class="bell-wrapper">
+                    <i class="fa-regular fa-bell bell-icon" onclick="event.stopPropagation(); openNotifModal();"></i>
+                    <span class="bell-badge" id="bell-badge">0</span>
+                </div>
             </div>
             
             <div class="household-card" onclick="nav('create-house')">
@@ -845,7 +809,6 @@
             <div class="header">
                 <i class="fa-solid fa-chevron-left back-btn" onclick="nav('home')"></i>
                 <div class="header-title">Profile</div>
-                <!-- IKON GEAR BUKA SETTINGS MODAL -->
                 <i class="fa-solid fa-gear settings-icon" onclick="openSettingsModal()"></i>
             </div>
 
@@ -892,14 +855,13 @@
             </div>
 
             <div class="logout-container">
-                <button class="btn btn-red" onclick="nav('login')">Log out</button>
+                <button class="btn btn-red" onclick="nav('login')">Log Out</button>
             </div>
         </div>
 
     </div>
 
     <script>
-        // URL Gambar Jisoo (link terus i.pinimg.com)
         const JISOO_AVATAR_URL = 'https://i.pinimg.com/736x/77/4f/19/774f194b1c006344e34e31b661588c61.jpg';
 
         let chores = [
@@ -914,17 +876,155 @@
             { id: 'h2', title: 'Take out rubbish', assignee: 'Lisa', date: 'Oct 20 2026', time: '12PM', status: 'completed' }
         ];
 
+        let notifications = [
+            { id: 'n1', title: 'Due Today', message: '"Take out rubbish" is due Today at 8PM — assigned to Jennie.', read: false, type: 'due' },
+            { id: 'n2', title: 'Upcoming Chore', message: '"Sweep the floor" is scheduled Tomorrow at 9AM — assigned to Rose.', read: false, type: 'upcoming' },
+            { id: 'n3', title: 'Weekly Rotation', message: 'Auto-rotate is ON. Chores will rotate every Monday.', read: true, type: 'info' }
+        ];
+
+        let notificationsEnabled = true;
+        let reminderAlertsEnabled = true;
+
         let activeDetailId = 'c2';
         let selectedHistoryId = null;
         let currentHistoryFilter = 'completed';
 
         // ==========================================
-        // --- SETTINGS MODAL FUNCTIONS ---
+        // --- NOTIFICATION SYSTEM ---
+        // ==========================================
+        function pushNotification(title, message, type = 'info', triggerToast = true) {
+            if (!notificationsEnabled) return;
+
+            const newNotif = {
+                id: 'n' + Date.now(),
+                title,
+                message,
+                read: false,
+                type
+            };
+            notifications.unshift(newNotif);
+            updateBellBadge();
+            renderNotificationsList();
+
+            if (triggerToast) {
+                showToast(`🔔 ${title}: ${message}`);
+            }
+            sendBrowserNotification(title, message);
+        }
+
+        function updateBellBadge() {
+            const unreadCount = notifications.filter(n => !n.read).length;
+            const badge = document.getElementById('bell-badge');
+            if (unreadCount > 0) {
+                badge.innerText = unreadCount;
+                badge.classList.add('show');
+            } else {
+                badge.classList.remove('show');
+            }
+        }
+
+        function openNotifModal() {
+            renderNotificationsList();
+            document.getElementById('notifModalOverlay').classList.add('open');
+        }
+
+        function closeNotifModal(e) {
+            if (e && e.target !== document.getElementById('notifModalOverlay')) return;
+            document.getElementById('notifModalOverlay').classList.remove('open');
+        }
+
+        function renderNotificationsList() {
+            const container = document.getElementById('notif-list-container');
+            container.innerHTML = '';
+
+            if (notifications.length === 0) {
+                container.innerHTML = '<div class="notif-empty">No notifications yet.</div>';
+                return;
+            }
+
+            notifications.forEach(n => {
+                const div = document.createElement('div');
+                div.className = 'notif-item' + (!n.read ? ' unread' : '');
+                let iconClass = 'fa-circle-info';
+                if (n.type === 'due') iconClass = 'fa-triangle-exclamation';
+                if (n.type === 'upcoming') iconClass = 'fa-clock';
+                if (n.type === 'completed') iconClass = 'fa-circle-check';
+                if (n.type === 'reminder') iconClass = 'fa-bell';
+
+                div.innerHTML = `
+                    <i class="fa-solid ${iconClass}"></i>
+                    <div>
+                        <strong>${n.title}</strong>
+                        ${n.message}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function markAllNotificationsRead() {
+            notifications.forEach(n => n.read = true);
+            updateBellBadge();
+            renderNotificationsList();
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').innerText = msg;
+            banner.classList.add('show');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('toastBanner').classList.remove('show');
+        }
+
+        function requestBrowserNotifPermission() {
+            if (!('Notification' in window)) {
+                alert('Browser ini tidak menyokong System Notifications.');
+                return;
+            }
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') {
+                    alert('System Alert enabled! Anda akan dapat pop-up notification.');
+                    new Notification('Chore App Alerts Enabled', { body: 'Anda akan dimaklumkan untuk upcoming chores.' });
+                } else {
+                    alert('Permission denied. Sila benarkan notifikasi dalam browser settings.');
+                }
+            });
+        }
+
+        function sendBrowserNotification(title, body) {
+            if (!('Notification' in window)) return;
+            if (Notification.permission === 'granted') {
+                new Notification(`Chore App - ${title}`, { body: body });
+            }
+        }
+
+        // Semak upcoming chores bila masuk Home
+        function checkUpcomingNotifications() {
+            if (!notificationsEnabled || !reminderAlertsEnabled) return;
+            const dueChores = chores.filter(c => c.badge === 'Due');
+            if (dueChores.length > 0) {
+                const due = dueChores[0];
+                showToast(`🔔 Due Soon: "${due.title}" (${due.dueShort}) — ${due.assignee}`);
+            } else if (chores.length > 0) {
+                const upcoming = chores[0];
+                showToast(`🔔 Upcoming: "${upcoming.title}" (${upcoming.dueShort}) — ${upcoming.assignee}`);
+            }
+        }
+
+        // ==========================================
+        // --- SETTINGS MODAL ---
         // ==========================================
         function openSettingsModal() {
-            // Sinkronkan nilai semasa ke dalam input modal
             document.getElementById('setting-username').value = document.getElementById('profile-name').innerText;
             document.getElementById('setting-email').value = document.getElementById('profile-email').innerText;
+            document.getElementById('setting-notif').checked = notificationsEnabled;
+            document.getElementById('setting-reminder').checked = reminderAlertsEnabled;
             document.getElementById('settingsModalOverlay').classList.add('open');
         }
 
@@ -936,9 +1036,9 @@
         function saveSettings() {
             const newName = document.getElementById('setting-username').value.trim();
             const newEmail = document.getElementById('setting-email').value.trim();
-            const notifOn = document.getElementById('setting-notif').checked;
+            notificationsEnabled = document.getElementById('setting-notif').checked;
             const autoRotateOn = document.getElementById('setting-autorotate').checked;
-            const reminderOn = document.getElementById('setting-reminder').checked;
+            reminderAlertsEnabled = document.getElementById('setting-reminder').checked;
 
             if (newName) {
                 document.getElementById('profile-name').innerText = newName;
@@ -948,8 +1048,11 @@
                 document.getElementById('profile-email').innerText = newEmail;
             }
 
-            const summary = `Settings saved!\nName: ${newName || 'Lisa'}\nEmail: ${newEmail || 'lisa@gmail.com'}\nNotifications: ${notifOn ? 'ON' : 'OFF'}\nAuto-Rotate: ${autoRotateOn ? 'ON' : 'OFF'}\nReminder Alerts: ${reminderOn ? 'ON' : 'OFF'}`;
-            alert(summary);
+            if (notificationsEnabled) {
+                pushNotification('Settings Saved', 'Notifikasi diaktifkan. Auto-rotate: ' + (autoRotateOn ? 'ON' : 'OFF') + ', Reminder: ' + (reminderAlertsEnabled ? 'ON' : 'OFF'), 'info', true);
+            } else {
+                alert('Settings saved. Notifications are OFF.');
+            }
             closeSettingsModal();
         }
 
@@ -958,7 +1061,7 @@
                 historyItems = [];
                 selectedHistoryId = null;
                 renderHistoryList(currentHistoryFilter);
-                alert('All chore history has been cleared!');
+                pushNotification('History Cleared', 'Semua rekod History telah dipadam.', 'info', true);
             }
         }
 
@@ -1142,7 +1245,10 @@
             document.getElementById('sidebarOverlay').classList.remove('open');
             
             if (screenId === 'history') renderHistoryList(currentHistoryFilter);
-            if (screenId === 'home') renderHomeUpcoming();
+            if (screenId === 'home') {
+                renderHomeUpcoming();
+                checkUpcomingNotifications();
+            }
             if (screenId === 'chores') renderChoresList();
         }
 
@@ -1239,7 +1345,7 @@
             currentHistoryFilter = 'completed';
             renderHistoryList('completed');
 
-            alert(`"${chore.title}" ditanda Completed dan dimasukkan ke History (Completed)!`);
+            pushNotification('Chore Completed', `"${chore.title}" oleh ${chore.assignee || 'Lisa'} telah ditanda Completed dan masuk ke History.`, 'completed', true);
         }
 
         // ==========================================
@@ -1292,7 +1398,7 @@
             document.getElementById('selected-date-text').textContent = 'select date';
             document.getElementById('repeat-weekly-toggle').checked = false;
 
-            alert('New chore added successfully!');
+            pushNotification('New Chore Added', `"${title}" (${displayDate}) telah ditambah ke senarai.`, 'upcoming', true);
             nav('home');
         }
 
@@ -1353,17 +1459,29 @@
         }
 
         // ==========================================
-        // --- LOGIK LAIN ---
+        // --- REMINDER & NOTIFICATION TRIGGERS ---
         // ==========================================
         function toggleReminder(btn) {
+            const chore = chores.find(c => c.id === activeDetailId);
+            const choreTitle = chore ? chore.title : 'Chore';
+
             if(btn.innerText === "Set Reminder") {
                 btn.innerText = "Reminder Set";
                 btn.style.backgroundColor = "var(--green-btn)";
                 btn.style.color = "white";
+
+                const timeText = document.querySelector('#btn-reminder-time span').innerText;
+                pushNotification(
+                    'Reminder Set',
+                    `Reminder untuk "${choreTitle}" telah ditetapkan (${timeText}).`,
+                    'reminder',
+                    true
+                );
             } else {
                 btn.innerText = "Set Reminder";
                 btn.style.backgroundColor = "white";
                 btn.style.color = "black";
+                showToast(`Reminder untuk "${choreTitle}" dibatalkan.`);
             }
         }
 
@@ -1373,6 +1491,14 @@
             if (currentText === "One day before") textSpan.innerText = "1 hour before";
             else if (currentText === "1 hour before") textSpan.innerText = "One week before";
             else textSpan.innerText = "One day before";
+
+            const chore = chores.find(c => c.id === activeDetailId);
+            pushNotification(
+                'Reminder Time Updated',
+                `Masa peringatan untuk "${chore ? chore.title : 'Chore'}" ditukar kepada ${textSpan.innerText}.`,
+                'reminder',
+                true
+            );
         }
 
         function filterHistory(type, btnElement) {
@@ -1401,7 +1527,7 @@
                     this.src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
                 };
             }
-            alert('Tugasan telah diputar secara automatik untuk minggu hadapan!');
+            pushNotification('Auto-Rotate Triggered', 'Tugasan telah diputar secara automatik untuk minggu hadapan.', 'info', true);
         }
 
         function selectMember(element) {
@@ -1413,6 +1539,8 @@
             renderHomeUpcoming();
             renderChoresList();
             renderHistoryList('completed');
+            updateBellBadge();
+            renderNotificationsList();
         };
     </script>
 </body>
