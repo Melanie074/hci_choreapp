@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chore App - HCI Assignment</title>
+    <title>Chore App</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -383,7 +383,6 @@
                 <button class="settings-clear-btn" onclick="clearAllHistoryFromSettings()"><i class="fa-solid fa-trash-can"></i> Clear All Chore History</button>
                 <div class="settings-info-box">
                     <strong>Chore App</strong> v1.0.0<br>
-                    HCI Assignment — KMK3323 Task 3<br>
                     Household: <span id="settings-household-name">Ike Village</span> (4 Members)
                 </div>
                 <div class="settings-actions">
@@ -719,7 +718,7 @@
                 <div class="menu-item" onclick="openSettingsModal()">
                     <i class="fa-regular fa-bell"></i><span>Notification Settings</span>
                 </div>
-                <div class="menu-item" onclick="alert('About App v1.0 — HCI Task 3')">
+                <div class="menu-item" onclick="alert('About Chore App v1.0')">
                     <i class="fa-solid fa-circle-info"></i><span>About</span>
                 </div>
             </div>
@@ -733,20 +732,24 @@
     <script>
         const JISOO_AVATAR_URL = 'https://i.pinimg.com/736x/77/4f/19/774f194b1c006344e34e31b661588c61.jpg';
 
-        // --- HOUSEHOLD NAME (SYNC ACROSS SCREENS) ---
-        let householdName = localStorage.getItem('householdName') || 'Ike Village';
+        // --- HOUSEHOLD NAME (SYNC ACROSS SCREENS, SAFE EVEN IF STORAGE BLOCKED) ---
+        let householdName = 'Ike Village';
+        try { householdName = localStorage.getItem('householdName') || 'Ike Village'; } catch (e) {}
 
         function updateHouseholdName(newName) {
-            householdName = newName.trim() || 'Ike Village';
-            localStorage.setItem('householdName', householdName);
+            const clean = (newName || '').trim();
+            householdName = clean || 'Ike Village';
+
             const homeEl = document.getElementById('home-household-name');
             if (homeEl) homeEl.innerText = householdName;
             const settingsEl = document.getElementById('settings-household-name');
             if (settingsEl) settingsEl.innerText = householdName;
+
+            try { localStorage.setItem('householdName', householdName); } catch (e) {}
         }
 
         function loadHouseholdName() {
-            householdName = localStorage.getItem('householdName') || 'Ike Village';
+            try { householdName = localStorage.getItem('householdName') || 'Ike Village'; } catch (e) {}
             const input = document.getElementById('household-name-input');
             if (input) input.value = householdName;
             const homeEl = document.getElementById('home-household-name');
@@ -880,6 +883,7 @@
             document.getElementById('setting-email').value = document.getElementById('profile-email').innerText;
             document.getElementById('setting-notif').checked = notificationsEnabled;
             document.getElementById('setting-reminder').checked = reminderAlertsEnabled;
+            document.getElementById('settings-household-name').innerText = householdName;
             document.getElementById('settingsModalOverlay').classList.add('open');
         }
 
@@ -1064,7 +1068,10 @@
             document.getElementById('sidebar').classList.remove('open');
             document.getElementById('sidebarOverlay').classList.remove('open');
             if (screenId === 'history') renderHistoryList(currentHistoryFilter);
-            if (screenId === 'home') renderHomeUpcoming();
+            if (screenId === 'home') {
+                renderHomeUpcoming();
+                loadHouseholdName();
+            }
             if (screenId === 'chores') renderChoresList();
         }
 
