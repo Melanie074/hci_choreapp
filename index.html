@@ -155,6 +155,16 @@
         .add-chore-section { padding: 20px; }
         .add-chore-section h3 { font-size: 18px; margin-bottom: 15px; }
         .form-label { font-size: 13px; font-weight: 600; margin-bottom: 5px; display: block; }
+        
+        /* Chore suggestion chips */
+        .chore-suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .chore-suggestions .chip {
+            font-size: 11px; background: #f4fbf4; border: 1px solid #d4f3d4;
+            border-radius: 20px; padding: 5px 10px; cursor: pointer; white-space: nowrap;
+            transition: 0.15s;
+        }
+        .chore-suggestions .chip:hover { background: var(--mint); }
+
         .date-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
         .date-wrapper { width: 55%; }
         .date-input { display: flex; align-items: center; background: var(--mint); padding: 12px 15px; border-radius: 15px; font-size: 14px; cursor: pointer; width: 100%; }
@@ -502,6 +512,20 @@
                 <h3>Add Chore</h3>
                 <label class="form-label">Chore title</label>
                 <input type="text" id="new-chore-input" placeholder="e.g clean toilet">
+
+                <div class="chore-suggestions">
+                    <span class="chip" onclick="pickSuggestion('Take out rubbish')">🗑️ Take out rubbish</span>
+                    <span class="chip" onclick="pickSuggestion('Sweep the floor')">🧹 Sweep the floor</span>
+                    <span class="chip" onclick="pickSuggestion('Mop the floor')">🪣 Mop the floor</span>
+                    <span class="chip" onclick="pickSuggestion('Wash the dishes')">🍽️ Wash the dishes</span>
+                    <span class="chip" onclick="pickSuggestion('Clean the toilet')">🚽 Clean the toilet</span>
+                    <span class="chip" onclick="pickSuggestion('Do the laundry')">👕 Do the laundry</span>
+                    <span class="chip" onclick="pickSuggestion('Make the bed')">🛏️ Make the bed</span>
+                    <span class="chip" onclick="pickSuggestion('Water the plants')">🪴 Water the plants</span>
+                    <span class="chip" onclick="pickSuggestion('Buy groceries')">🛒 Buy groceries</span>
+                    <span class="chip" onclick="pickSuggestion('Walk the dog')">🐕 Walk the dog</span>
+                </div>
+
                 <div class="date-row">
                     <div class="date-wrapper" onclick="openCalendarModal()">
                         <div class="date-input" id="date-display">
@@ -756,16 +780,50 @@
             if (settingsEl) settingsEl.innerText = householdName;
         }
 
-        // --- ICON BY CHORE NAME ---
+        // --- ICON BY CHORE NAME (EXPANDED) ---
         function getIconForChore(title) {
             const t = (title || '').toLowerCase();
+
+            // Specific first (so "clean toilet" wins over "clean")
+            if (t.includes('set the table') || t.includes('set table')) return '🍽️';
+            if (t.includes('toilet')) return '🚽';
+            if (t.includes('bathroom') || t.includes('shower')) return '🚿';
+            if (t.includes('dish') || t.includes('plate') || t.includes('utensil')) return '🍽️';
+            if (t.includes('laundry') || t.includes('clothes') || t.includes('fold') || t.includes('washing machine')) return '👕';
+            if (t.includes('iron')) return '👔';
+            if (t.includes('bed') || t.includes('sheet') || t.includes('blanket')) return '🛏️';
             if (t.includes('rubbish') || t.includes('trash') || t.includes('garbage') || t.includes('bin')) return '🗑️';
-            if (t.includes('sweep') || t.includes('vacuum') || t.includes('mop') || t.includes('floor')) return '🧹';
-            if (t.includes('wash') || t.includes('dish') || t.includes('plate')) return '🍽️';
-            if (t.includes('toilet') || t.includes('bathroom') || t.includes('clean')) return '🧼';
-            if (t.includes('laundry') || t.includes('clothes')) return '👕';
-            if (t.includes('cook') || t.includes('meal') || t.includes('dinner')) return '🍳';
+            if (t.includes('recycle')) return '♻️';
+            if (t.includes('sweep') || t.includes('broom') || t.includes('vacuum')) return '🧹';
+            if (t.includes('mop') || t.includes('bucket')) return '🪣';
+            if (t.includes('floor')) return '🧹';
+            if (t.includes('window')) return '🪟';
+            if (t.includes('mirror')) return '🪞';
+            if (t.includes('fridge') || t.includes('freezer')) return '🧊';
+            if (t.includes('dust')) return '🪶';
+            if (t.includes('wipe') || t.includes('table') || t.includes('counter')) return '🧽';
+            if (t.includes('plant') || t.includes('garden') || t.includes('lawn') || t.includes('grass')) return '🪴';
+            if (t.includes('dog')) return '🐕';
+            if (t.includes('cat') || t.includes('pet') || t.includes('feed')) return '🐾';
+            if (t.includes('grocery') || t.includes('groceries') || t.includes('shop') || t.includes('market')) return '🛒';
+            if (t.includes('cook') || t.includes('meal') || t.includes('dinner') || t.includes('lunch') || t.includes('breakfast') || t.includes('kitchen')) return '🍳';
+            if (t.includes('car')) return '🚗';
+            if (t.includes('bill') || t.includes('pay')) return '💳';
+            if (t.includes('fix') || t.includes('repair') || t.includes('broken')) return '🔧';
+            if (t.includes('bulb') || t.includes('light')) return '💡';
+            if (t.includes('shoe')) return '👟';
+            if (t.includes('tidy') || t.includes('organize') || t.includes('organise') || t.includes('clutter')) return '📦';
+            if (t.includes('clean')) return '🧼';
+            if (t.includes('wash')) return '🧽';
             return '📝';
+        }
+
+        function pickSuggestion(name) {
+            const input = document.getElementById('new-chore-input');
+            if (input) {
+                input.value = name;
+                input.focus();
+            }
         }
 
         let chores = [
@@ -1139,7 +1197,6 @@
             minutes = minutes < 10 ? '0' + minutes : minutes;
             const timeStr = `${hours}${ampm}`;
 
-            // Prefer matching by choreId
             let existingIndex = historyItems.findIndex(h => h.choreId && h.choreId === chore.id);
             if (existingIndex === -1) {
                 existingIndex = historyItems.findIndex(h => h.title.toLowerCase() === chore.title.toLowerCase());
@@ -1215,7 +1272,6 @@
         function editActiveDetail() {
             const chore = chores.find(c => c.id === activeDetailId);
             if (!chore) return;
-            const oldTitle = chore.title;
             const newTitle = prompt("Edit Chore Title:", chore.title);
             if (newTitle !== null && newTitle.trim() !== "") {
                 chore.title = newTitle.trim();
