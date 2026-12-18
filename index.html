@@ -393,7 +393,7 @@
                 <button class="settings-clear-btn" onclick="clearAllHistoryFromSettings()"><i class="fa-solid fa-trash-can"></i> Clear All Chore History</button>
                 <div class="settings-info-box">
                     <strong>Chore App</strong> v1.0.0<br>
-                    Household: <span id="settings-household-name">Ike Village</span> (4 Members)
+                    Household: <span id="settings-household-name">Ike Village</span> (<span id="settings-member-count">4</span> Members)
                 </div>
                 <div class="settings-actions">
                     <button class="settings-cancel-btn" onclick="closeSettingsModal()">Cancel</button>
@@ -443,16 +443,43 @@
             <div class="login-title-custom">LOGIN<div class="login-title-line"></div></div>
             <div class="login-card-custom">
                 <div class="login-input-row">
-                    <input type="text" placeholder="USERNAME" value="Lisa">
+                    <input type="email" id="login-email" placeholder="EMAIL" autocomplete="username">
                     <i class="fa-regular fa-user"></i>
                 </div>
                 <div class="login-input-row" style="margin-bottom: 15px;">
-                    <input type="password" placeholder="PASSWORD" value="123456">
+                    <input type="password" id="login-password" placeholder="PASSWORD" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
                     <i class="fa-solid fa-lock"></i>
                 </div>
                 <span class="forgot-pass-custom" onclick="alert('Please contact admin to reset password.')">forgot password?</span>
             </div>
-            <button class="btn-login-neon" onclick="nav('home')">LOGIN</button>
+            <button class="btn-login-neon" id="btn-login" onclick="doLogin()">LOGIN</button>
+            <p style="text-align:center; margin-top:18px; font-size:14px; cursor:pointer;" onclick="nav('register')">New here? <b>Create account</b></p>
+        </div>
+
+        <!-- 1b: REGISTER -->
+        <div id="screen-register" class="screen" style="overflow-y:auto;">
+            <div class="login-title-custom" style="margin-top:40px;">CREATE ACCOUNT<div class="login-title-line"></div></div>
+            <div class="login-card-custom">
+                <div class="login-input-row" style="margin-bottom:22px;">
+                    <input type="text" id="reg-name" placeholder="YOUR NAME" autocomplete="name">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+                <div class="login-input-row" style="margin-bottom:22px;">
+                    <input type="email" id="reg-email" placeholder="EMAIL" autocomplete="email">
+                    <i class="fa-regular fa-envelope"></i>
+                </div>
+                <div class="login-input-row" style="margin-bottom:22px;">
+                    <input type="password" id="reg-password" placeholder="PASSWORD (MIN 6)" autocomplete="new-password">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="login-input-row" style="margin-bottom:8px;">
+                    <input type="text" id="reg-code" placeholder="INVITE CODE (OPTIONAL)" autocapitalize="characters" onkeydown="if(event.key==='Enter')doRegister()">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div style="font-size:12px; color:#3d5a4e; font-weight:600;">Leave the invite code empty to start a new household.</div>
+            </div>
+            <button class="btn-login-neon" id="btn-register" onclick="doRegister()">SIGN UP</button>
+            <p style="text-align:center; margin:18px 0 30px; font-size:14px; cursor:pointer;" onclick="nav('login')">Already have an account? <b>Login</b></p>
         </div>
 
         <!-- 2: HOME -->
@@ -475,14 +502,14 @@
                 <div class="house-icon">🏠</div>
                 <div class="household-info">
                     <h3 id="home-household-name">Ike Village</h3>
-                    <p>4 Member</p>
+                    <p id="home-member-count">4 Member</p>
                 </div>
                 <i class="fa-solid fa-chevron-right"></i>
             </div>
 
             <div class="progress-section">
-                <div class="progress-header"><span>Household Progress</span><span>70%</span></div>
-                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <div class="progress-header"><span>Household Progress</span><span id="progress-pct">70%</span></div>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
             </div>
 
             <div class="upcoming-header">
@@ -577,7 +604,7 @@
             </div>
             <div class="rotate-checkbox"><input type="checkbox" checked> Rotate among housemates</div>
             <div class="assign-btn-container">
-                <button class="btn btn-green" onclick="alert('Chore assigned!'); nav('rotation');">Assign</button>
+                <button class="btn btn-green" onclick="assignChore()">Assign</button>
             </div>
         </div>
 
@@ -695,8 +722,8 @@
                 <div class="divider">or</div>
                 <div class="invite-code-box">
                     <p>Invite Code</p>
-                    <h2>BCD241</h2>
-                    <i class="fa-regular fa-copy copy-icon" onclick="alert('Code Copied!')"></i>
+                    <h2 id="invite-code-text">BCD241</h2>
+                    <i class="fa-regular fa-copy copy-icon" onclick="copyInviteCode()"></i>
                 </div>
                 <div class="share-text">Share this code with your friends</div>
             </div>
@@ -710,16 +737,16 @@
                 <i class="fa-solid fa-gear settings-icon" onclick="openSettingsModal()"></i>
             </div>
             <div class="profile-top">
-                <img src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 5px;" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Lisa&background=333&color=fff';">
+                <img id="profile-avatar" src="https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 5px;" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Lisa&background=333&color=fff';">
                 <h3 id="profile-name">Lisa</h3>
                 <p id="profile-email">lisa@gmail.com</p>
             </div>
             <div class="members-section">
                 <div class="members-header">
-                    <span>Household member (4)</span>
+                    <span id="profile-member-count">Household member (4)</span>
                     <span style="color: gray; font-weight: 500; font-size: 12px; cursor: pointer;" onclick="alert('Viewing all members')">See All ></span>
                 </div>
-                <div class="members-grid">
+                <div class="members-grid" id="profile-members-grid">
                     <div class="member-grid-item" onclick="alert('Rose profile')">
                         <img src="https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Rose&background=333&color=fff';">
                         <span>Rose</span>
@@ -747,7 +774,7 @@
                 </div>
             </div>
             <div class="logout-container">
-                <button class="btn btn-red" onclick="nav('login')">Log Out</button>
+                <button class="btn btn-red" onclick="doLogout()">Log Out</button>
             </div>
         </div>
 
@@ -755,6 +782,145 @@
 
     <script>
         const JISOO_AVATAR_URL = 'https://i.pinimg.com/736x/77/4f/19/774f194b1c006344e34e31b661588c61.jpg';
+
+        // --- DATABASE BRIDGE (window.DB is defined by the module script at the bottom) ---
+        const dbOn = () => !!(window.DB && window.DB.ready);
+        function dbx(fn, ...args) {
+            if (!dbOn()) return;
+            try { return window.DB[fn](...args); } catch (e) { console.error(e); }
+        }
+        function esc(v) {
+            return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+        const KNOWN_AVATARS = {
+            'Jennie': 'https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg',
+            'Rose': 'https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg',
+            'Lisa': 'https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg',
+            'Jisoo': JISOO_AVATAR_URL
+        };
+        function avatarFor(name) {
+            if (!dbOn() && KNOWN_AVATARS[name]) return KNOWN_AVATARS[name];
+            return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name || '?') + '&background=333&color=fff';
+        }
+        let memberProfiles = [];
+        let inviteCode = '';
+        let assignTargetId = null;
+
+        function doLogin() { if (dbOn()) dbx('login'); else nav('home'); }
+        function doRegister() { if (dbOn()) dbx('register'); else alert('Database is not connected (demo mode), so accounts cannot be created.'); }
+        function doLogout() { if (dbOn()) dbx('logout'); else nav('login'); }
+        function copyInviteCode() {
+            const code = inviteCode || document.getElementById('invite-code-text').innerText;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(() => showToast('Invite code ' + code + ' copied'), () => alert('Invite code: ' + code));
+            } else { alert('Invite code: ' + code); }
+        }
+
+        function syncHouseholdLabels() {
+            const h = document.getElementById('home-household-name'); if (h) h.innerText = householdName;
+            const st = document.getElementById('settings-household-name'); if (st) st.innerText = householdName;
+            const inp = document.getElementById('household-name-input');
+            if (inp && document.activeElement !== inp) inp.value = householdName;
+            const code = document.getElementById('invite-code-text'); if (code && inviteCode) code.innerText = inviteCode;
+        }
+
+        function renderMembers() {
+            const list = memberProfiles.length ? memberProfiles : members.map(n => ({ name: n }));
+            const n = list.length;
+            const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+            set('profile-member-count', `Household member (${n})`);
+            set('home-member-count', `${n} Member`);
+            set('settings-member-count', n);
+            const grid = document.getElementById('profile-members-grid');
+            if (grid) {
+                grid.innerHTML = '';
+                list.forEach(m => {
+                    const d = document.createElement('div');
+                    d.className = 'member-grid-item';
+                    d.onclick = () => alert(`${m.name} profile`);
+                    d.innerHTML = `<img src="${esc(avatarFor(m.name))}" referrerpolicy="no-referrer"><span>${esc(m.name)}</span>`;
+                    grid.appendChild(d);
+                });
+            }
+            const assign = document.querySelector('#screen-assign .assign-list');
+            if (assign) {
+                assign.querySelectorAll('.member-row').forEach(r => r.remove());
+                list.forEach(m => {
+                    const row = document.createElement('div');
+                    row.className = 'member-row';
+                    row.onclick = function () { selectMember(this); };
+                    row.innerHTML = `<div class="custom-radio"></div><img class="member-img" src="${esc(avatarFor(m.name))}" referrerpolicy="no-referrer"><div class="member-name">${esc(m.name)}</div>`;
+                    assign.appendChild(row);
+                });
+            }
+        }
+
+        function applyRemote(kind, data) {
+            if (kind === 'reset') {
+                chores = []; historyItems = []; notifications = []; members = []; memberProfiles = [];
+                window.__remoteHousehold = false; inviteCode = ''; selectedHistoryId = null; assignTargetId = null;
+                renderHomeUpcoming(); renderChoresList(); renderHistoryList(currentHistoryFilter);
+                updateBellBadge(); renderNotificationsList(); renderMembers();
+                ['login-password', 'reg-password'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            } else if (kind === 'profile') {
+                const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+                set('profile-name', data.name); set('home-username', data.name); set('profile-email', data.email || '');
+                const av = document.getElementById('profile-avatar'); if (av) av.src = avatarFor(data.name);
+                notificationsEnabled = data.notificationsEnabled !== false;
+                reminderAlertsEnabled = data.reminderAlertsEnabled !== false;
+            } else if (kind === 'household') {
+                window.__remoteHousehold = true;
+                householdName = data.name || 'My Household';
+                inviteCode = data.code || inviteCode;
+                syncHouseholdLabels();
+            } else if (kind === 'members') {
+                memberProfiles = data; members = data.map(m => m.name);
+                renderMembers();
+            } else if (kind === 'chores') {
+                chores = data; renderHomeUpcoming(); renderChoresList();
+                if (document.getElementById('screen-rotation').classList.contains('active')) renderRotation();
+            } else if (kind === 'history') {
+                historyItems = data; renderHistoryList(currentHistoryFilter);
+            } else if (kind === 'notifications') {
+                notifications = data; updateBellBadge(); renderNotificationsList();
+            }
+        }
+
+        // --- ROTATION & ASSIGN (driven by real chores + members) ---
+        function renderRotation() {
+            const c = document.getElementById('rotation-list-container');
+            c.innerHTML = '';
+            if (!chores.length) { c.innerHTML = '<p style="text-align:center; color:gray; padding:20px;">No chores to rotate yet.</p>'; return; }
+            chores.slice(0, 6).forEach(ch => {
+                const d = document.createElement('div');
+                d.className = 'rotate-item';
+                d.onclick = () => openAssign(ch.id);
+                d.innerHTML = `<span class="rotate-icon">${esc(ch.icon)}</span><img src="${esc(avatarFor(ch.assignee))}" class="rotate-avatar" referrerpolicy="no-referrer"><div class="rotate-info"><h4>${esc(ch.title)}</h4><p>${esc(ch.assignee)}</p></div>`;
+                c.appendChild(d);
+            });
+        }
+        function openAssign(id) { assignTargetId = id; nav('assign'); }
+        function prepareAssign() {
+            const chore = chores.find(c => c.id === assignTargetId) || chores[0];
+            if (chore) assignTargetId = chore.id;
+            document.querySelector('#screen-assign .assign-icon').innerText = chore ? chore.icon : '📝';
+            document.querySelector('#screen-assign .assign-oval h3').innerText = chore ? chore.title : 'No chores yet';
+            document.querySelector('#screen-assign .assign-oval p').innerText = chore ? chore.dueShort : 'Add a chore first';
+            document.querySelectorAll('#screen-assign .member-row').forEach(r => {
+                r.classList.toggle('selected', !!chore && r.querySelector('.member-name').innerText === chore.assignee);
+            });
+        }
+        function assignChore() {
+            const chore = chores.find(c => c.id === assignTargetId);
+            if (!chore) { alert('Add a chore first.'); return; }
+            const sel = document.querySelector('#screen-assign .member-row.selected .member-name');
+            if (!sel) { alert('Please choose a housemate.'); return; }
+            chore.assignee = sel.innerText;
+            dbx('saveChore', chore);
+            pushNotification('Chore Assigned', `"${chore.title}" is now assigned to ${chore.assignee}.`, 'upcoming', true);
+            alert('Chore assigned!');
+            nav('rotation');
+        }
 
         // --- HOUSEHOLD NAME (SYNC ACROSS SCREENS) ---
         let householdName = 'Ike Village';
@@ -768,10 +934,12 @@
             const settingsEl = document.getElementById('settings-household-name');
             if (settingsEl) settingsEl.innerText = householdName;
             try { localStorage.setItem('householdName', householdName); } catch (e) {}
+            clearTimeout(window._hhTimer);
+            window._hhTimer = setTimeout(() => dbx('saveHouseholdName', householdName), 600);
         }
 
         function loadHouseholdName() {
-            try { householdName = localStorage.getItem('householdName') || 'Ike Village'; } catch (e) {}
+            if (!window.__remoteHousehold) try { householdName = localStorage.getItem('householdName') || 'Ike Village'; } catch (e) {}
             const input = document.getElementById('household-name-input');
             if (input) input.value = householdName;
             const homeEl = document.getElementById('home-household-name');
@@ -855,6 +1023,7 @@
             if (!notificationsEnabled) return;
             const newNotif = { id: 'n' + Date.now(), title, message, read: false, type };
             notifications.unshift(newNotif);
+            dbx('saveNotif', newNotif);
             updateBellBadge();
             renderNotificationsList();
             if (triggerToast) showToast(`${title}: ${message}`);
@@ -899,13 +1068,14 @@
                 if (n.type === 'reminder') iconClass = 'fa-bell';
                 div.innerHTML = `
                     <i class="fa-solid ${iconClass}"></i>
-                    <div><strong>${n.title}</strong>${n.message}</div>
+                    <div><strong>${esc(n.title)}</strong>${esc(n.message)}</div>
                 `;
                 container.appendChild(div);
             });
         }
 
         function markAllNotificationsRead() {
+            dbx('markAllRead', notifications.filter(n => !n.read).map(n => n.id));
             notifications.forEach(n => n.read = true);
             updateBellBadge();
             renderNotificationsList();
@@ -949,6 +1119,7 @@
         function openSettingsModal() {
             document.getElementById('setting-username').value = document.getElementById('profile-name').innerText;
             document.getElementById('setting-email').value = document.getElementById('profile-email').innerText;
+            document.getElementById('setting-email').readOnly = dbOn();
             document.getElementById('setting-notif').checked = notificationsEnabled;
             document.getElementById('setting-reminder').checked = reminderAlertsEnabled;
             document.getElementById('settings-household-name').innerText = householdName;
@@ -971,7 +1142,8 @@
                 document.getElementById('profile-name').innerText = newName;
                 document.getElementById('home-username').innerText = newName;
             }
-            if (newEmail) document.getElementById('profile-email').innerText = newEmail;
+            if (newEmail && !dbOn()) document.getElementById('profile-email').innerText = newEmail;
+            dbx('saveProfile', { name: newName || undefined, notificationsEnabled, reminderAlertsEnabled });
 
             if (notificationsEnabled) {
                 pushNotification('Settings Saved', `Notifications enabled. Auto-rotate: ${autoRotateOn ? 'ON' : 'OFF'}`, 'info', true);
@@ -983,6 +1155,7 @@
 
         function clearAllHistoryFromSettings() {
             if (confirm('Are you sure you want to clear ALL chore history?')) {
+                dbx('clearHistory');
                 historyItems = [];
                 selectedHistoryId = null;
                 renderHistoryList(currentHistoryFilter);
@@ -1047,7 +1220,15 @@
         }
 
         // --- RENDER FUNCTIONS ---
+        function updateProgress() {
+            const total = chores.length, done = chores.filter(c => c.status === 'completed').length;
+            const pct = total ? Math.round(done / total * 100) : 0;
+            const t = document.getElementById('progress-pct'); if (t) t.innerText = pct + '%';
+            const f = document.getElementById('progress-fill'); if (f) f.style.width = pct + '%';
+        }
+
         function renderHomeUpcoming() {
+            updateProgress();
             const container = document.getElementById('home-upcoming-list');
             container.innerHTML = '';
             chores.slice(0, 2).forEach(chore => {
@@ -1055,12 +1236,12 @@
                 div.className = 'list-item';
                 div.onclick = () => openChoreDetailById(chore.id);
                 div.innerHTML = `
-                    <div class="item-icon">${chore.icon}</div>
+                    <div class="item-icon">${esc(chore.icon)}</div>
                     <div class="item-info">
-                        <div class="item-title">${chore.title}</div>
-                        <div class="item-sub">${chore.dueShort}</div>
+                        <div class="item-title">${esc(chore.title)}</div>
+                        <div class="item-sub">${esc(chore.dueShort)}</div>
                     </div>
-                    <div class="status-pill ${chore.badgeClass}">${chore.badge}</div>
+                    <div class="status-pill ${esc(chore.badgeClass)}">${esc(chore.badge)}</div>
                 `;
                 container.appendChild(div);
             });
@@ -1078,12 +1259,12 @@
                 div.className = 'list-item';
                 div.onclick = () => openChoreDetailById(chore.id);
                 div.innerHTML = `
-                    <div class="item-icon">${chore.icon}</div>
+                    <div class="item-icon">${esc(chore.icon)}</div>
                     <div class="item-info">
-                        <div class="item-title">${chore.title}</div>
-                        <div class="item-sub">${chore.dueShort}</div>
+                        <div class="item-title">${esc(chore.title)}</div>
+                        <div class="item-sub">${esc(chore.dueShort)}</div>
                     </div>
-                    <div class="status-pill ${chore.badgeClass}">${chore.badge}</div>
+                    <div class="status-pill ${esc(chore.badgeClass)}">${esc(chore.badge)}</div>
                 `;
                 container.appendChild(div);
             });
@@ -1112,10 +1293,10 @@
                     div.innerHTML = `
                         <i class="fa-solid fa-circle-check check-icon" style="color: ${item.status === 'completed' ? 'var(--green-btn)' : '#73e8e8'};"></i>
                         <div class="history-info">
-                            <h4>${item.title}</h4>
-                            <p>By ${item.assignee} (${item.status === 'completed' ? 'Completed' : 'In Progress'})</p>
+                            <h4>${esc(item.title)}</h4>
+                            <p>By ${esc(item.assignee)} (${item.status === 'completed' ? 'Completed' : 'In Progress'})</p>
                         </div>
-                        <div class="history-date">${item.date}<br>${item.time}</div>
+                        <div class="history-date">${esc(item.date)}<br>${esc(item.time)}</div>
                     `;
                     container.appendChild(div);
                 });
@@ -1141,6 +1322,8 @@
                 loadHouseholdName();
             }
             if (screenId === 'chores') renderChoresList();
+            if (screenId === 'rotation') renderRotation();
+            if (screenId === 'assign') prepareAssign();
         }
 
         function toggleSidebar() {
@@ -1182,6 +1365,7 @@
                 chore.badge = 'Weekly'; chore.badgeClass = 'status-weekly';
                 syncCompletedToHistory(chore);
             }
+            dbx('saveChore', chore);
             renderHomeUpcoming();
             renderChoresList();
         }
@@ -1210,6 +1394,7 @@
                 updated.title = chore.title;
                 updated.choreId = chore.id;
                 historyItems.unshift(updated);
+                dbx('saveHistory', updated, true);
                 selectedHistoryId = updated.id;
             } else {
                 const newId = 'h' + Date.now();
@@ -1222,6 +1407,7 @@
                     time: timeStr,
                     status: 'completed'
                 });
+                dbx('saveHistory', historyItems[0], true);
                 selectedHistoryId = newId;
             }
 
@@ -1258,6 +1444,7 @@
                 assignee: document.getElementById('profile-name').innerText || 'Lisa'
             };
             chores.unshift(newChore);
+            dbx('saveChore', newChore);
             renderHomeUpcoming();
             renderChoresList();
             titleInput.value = '';
@@ -1284,8 +1471,10 @@
                 historyItems.forEach(h => {
                     if (h.choreId === chore.id) {
                         h.title = chore.title;
+                        dbx('saveHistory', h);
                     }
                 });
+                dbx('saveChore', chore);
 
                 renderHomeUpcoming();
                 renderChoresList();
@@ -1299,6 +1488,7 @@
             if (index === -1) return;
             const targetTitle = chores[index].title;
             if (confirm(`Are you sure you want to delete "${targetTitle}" from Chores?`)) {
+                dbx('deleteChore', chores[index].id);
                 chores.splice(index, 1);
                 renderHomeUpcoming();
                 renderChoresList();
@@ -1314,6 +1504,7 @@
             const newTitle = prompt("Edit Chore Title:", item.title);
             if (newTitle !== null && newTitle.trim() !== "") {
                 item.title = newTitle.trim();
+                dbx('saveHistory', item);
                 renderHistoryList(currentHistoryFilter);
                 alert('History record updated!');
             }
@@ -1325,6 +1516,7 @@
             if (!item) return;
             if (confirm(`Delete "${item.title}" (By ${item.assignee}) from History?`)) {
                 const deletedTitle = item.title;
+                dbx('deleteHistory', item.id);
                 historyItems = historyItems.filter(h => h.id !== selectedHistoryId);
                 selectedHistoryId = null;
                 renderHistoryList(currentHistoryFilter);
@@ -1364,22 +1556,14 @@
 
         let members = ['Jennie', 'Rose', 'Lisa', 'Jisoo'];
         function rotateSchedule() {
-            let lastMember = members.pop();
-            members.unshift(lastMember);
-            const avatarUrls = {
-                'Jennie': 'https://i.pinimg.com/736x/2c/91/a3/2c91a3bd0daf63ede233d0dbc0a386d3.jpg',
-                'Rose': 'https://i.pinimg.com/736x/68/51/af/6851af4a788a7a9ae69667ed5f716298.jpg',
-                'Lisa': 'https://i.pinimg.com/736x/88/e7/15/88e7157c66c62bda3de434ae8b44424d.jpg',
-                'Jisoo': JISOO_AVATAR_URL
-            };
-            for(let i=0; i<3; i++) {
-                let currentMember = members[i];
-                document.getElementById(`name-${i}`).innerText = currentMember;
-                const imgEl = document.getElementById(`avatar-${i}`);
-                imgEl.src = avatarUrls[currentMember] || `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`;
-                imgEl.onerror = function() { this.onerror = null; this.src = `https://ui-avatars.com/api/?name=${currentMember}&background=333&color=fff`; };
-            }
-            pushNotification('Auto-Rotate Triggered', 'Chores have been automatically rotated for next week.', 'info', true);
+            if (members.length < 2 || chores.length === 0) { showToast('Need at least 2 housemates and 1 chore to rotate.'); return; }
+            chores.forEach(c => {
+                const i = members.indexOf(c.assignee);
+                c.assignee = members[(i + 1) % members.length];
+                dbx('saveChore', c);
+            });
+            renderRotation();
+            pushNotification('Auto-Rotate Triggered', 'Chores have been rotated to the next housemate.', 'info', true);
         }
 
         function selectMember(element) {
@@ -1396,5 +1580,197 @@
             loadHouseholdName();
         };
     </script>
+    <script type="module">
+        // ================= DATABASE LAYER (Firebase Auth + Firestore) =================
+        // Fill in firebase-config.js. Until then the app runs in DEMO MODE (no database).
+        const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
+        const $ = id => document.getElementById(id);
+        window.DB = { ready: false };
+
+        try {
+            const { firebaseConfig } = await import('./firebase-config.js');
+            if (!firebaseConfig || !firebaseConfig.apiKey || String(firebaseConfig.apiKey).startsWith('PASTE')) {
+                throw new Error('firebase-config.js is not filled in yet');
+            }
+            const [{ initializeApp }, A, F] = await Promise.all([
+                import(FB + 'firebase-app.js'),
+                import(FB + 'firebase-auth.js'),
+                import(FB + 'firebase-firestore.js')
+            ]);
+
+            const app = initializeApp(firebaseConfig);
+            const auth = A.getAuth(app);
+            const fs = F.getFirestore(app);
+            let uid = null, hid = null, unsubs = [], registering = false, permToastShown = false;
+
+            const ok = () => !!(uid && hid);
+            const hRef = (...p) => F.doc(fs, 'households', hid, ...p);
+            const hCol = (name) => F.collection(fs, 'households', hid, name);
+            const clean = o => JSON.parse(JSON.stringify(o));   // drops undefined (Firestore rejects it)
+            const byTsDesc = (a, b) => (b.ts || 0) - (a.ts || 0);
+            const activeScreen = () => (document.querySelector('.screen.active') || {}).id;
+
+            const MSG = {
+                'auth/invalid-credential': 'Wrong email or password.',
+                'auth/invalid-login-credentials': 'Wrong email or password.',
+                'auth/wrong-password': 'Wrong email or password.',
+                'auth/user-not-found': 'Wrong email or password.',
+                'auth/invalid-email': 'Please enter a valid email address.',
+                'auth/email-already-in-use': 'That email is already registered. Please log in instead.',
+                'auth/weak-password': 'Password must be at least 6 characters.',
+                'auth/network-request-failed': 'No internet connection.',
+                'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.',
+                'permission-denied': 'Database permission denied. Check the Firestore rules.'
+            };
+            const friendly = e => MSG[e && e.code] || (e && e.message) || 'Something went wrong.';
+            const onErr = e => {
+                console.error(e);
+                if (e && e.code === 'permission-denied' && !permToastShown) {
+                    permToastShown = true;
+                    showToast('Database permission denied. Check the Firestore rules.');
+                }
+            };
+            const setBusy = (id, on, text) => {
+                const b = $(id); if (!b) return;
+                if (on) { b.dataset.label = b.innerText; b.innerText = text; b.disabled = true; }
+                else { if (b.dataset.label) b.innerText = b.dataset.label; b.disabled = false; }
+            };
+            const stop = () => { unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = []; };
+
+            const genCode = () => {
+                const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let s = ''; for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)];
+                return s;
+            };
+            async function freshCode() {
+                for (let i = 0; i < 6; i++) {
+                    const code = genCode();
+                    const snap = await F.getDoc(F.doc(fs, 'households', code));
+                    if (!snap.exists()) return code;
+                }
+                throw new Error('Could not generate a unique household code. Try again.');
+            }
+
+            async function createHousehold(user, name) {
+                const id = await freshCode();
+                await F.setDoc(F.doc(fs, 'users', user.uid), { name, email: user.email, householdId: id, notificationsEnabled: true, reminderAlertsEnabled: true });
+                await F.setDoc(F.doc(fs, 'households', id), { name: 'My Household', createdBy: user.uid, ts: Date.now() });
+                await F.setDoc(F.doc(fs, 'households', id, 'members', user.uid), { name, email: user.email, ts: Date.now() });
+                return id;
+            }
+
+            async function startSession(user) {
+                uid = user.uid;
+                let snap = await F.getDoc(F.doc(fs, 'users', uid));
+                if (!snap.exists()) {            // account exists but its records were never written -> repair
+                    await createHousehold(user, user.displayName || (user.email || 'Me').split('@')[0]);
+                    snap = await F.getDoc(F.doc(fs, 'users', uid));
+                }
+                const me = snap.data();
+                hid = me.householdId;
+                applyRemote('profile', me);
+                stop();
+                unsubs.push(F.onSnapshot(F.doc(fs, 'households', hid), s => { if (s.exists()) applyRemote('household', { ...s.data(), code: hid }); }, onErr));
+                unsubs.push(F.onSnapshot(hCol('members'), s => applyRemote('members', s.docs.map(d => ({ uid: d.id, ...d.data() })).sort((a, b) => (a.ts || 0) - (b.ts || 0))), onErr));
+                unsubs.push(F.onSnapshot(hCol('chores'), s => applyRemote('chores', s.docs.map(d => ({ id: d.id, ...d.data() })).sort(byTsDesc)), onErr));
+                unsubs.push(F.onSnapshot(hCol('history'), s => applyRemote('history', s.docs.map(d => ({ id: d.id, ...d.data() })).sort(byTsDesc)), onErr));
+                unsubs.push(F.onSnapshot(hCol('notifications'), s => applyRemote('notifications', s.docs.map(d => ({ id: d.id, ...d.data() })).sort(byTsDesc)), onErr));
+                const cur = activeScreen();
+                if (cur === 'screen-login' || cur === 'screen-register') nav('home');
+            }
+
+            // ---------- auth ----------
+            DB.login = async () => {
+                const email = $('login-email').value.trim(), pw = $('login-password').value;
+                if (!email || !pw) { alert('Please enter your email and password.'); return; }
+                setBusy('btn-login', true, 'LOGGING IN...');
+                try { await A.signInWithEmailAndPassword(auth, email, pw); }
+                catch (e) { alert(friendly(e)); }
+                finally { setBusy('btn-login', false); }
+            };
+
+            DB.register = async () => {
+                const name = $('reg-name').value.trim();
+                const email = $('reg-email').value.trim();
+                const pw = $('reg-password').value;
+                const code = $('reg-code').value.trim().toUpperCase();
+                if (!name) { alert('Please enter your name.'); return; }
+                if (!email) { alert('Please enter your email.'); return; }
+                if (pw.length < 6) { alert('Password must be at least 6 characters.'); return; }
+                setBusy('btn-register', true, 'CREATING...');
+                registering = true;
+                try {
+                    if (code) {
+                        const h = await F.getDoc(F.doc(fs, 'households', code));
+                        if (!h.exists()) { alert('Invite code not found. Check it, or leave it blank to create a new household.'); return; }
+                    }
+                    const cred = await A.createUserWithEmailAndPassword(auth, email, pw);
+                    try {
+                        await A.updateProfile(cred.user, { displayName: name });
+                        if (code) {
+                            await F.setDoc(F.doc(fs, 'users', cred.user.uid), { name, email, householdId: code, notificationsEnabled: true, reminderAlertsEnabled: true });
+                            await F.setDoc(F.doc(fs, 'households', code, 'members', cred.user.uid), { name, email, ts: Date.now() });
+                        } else {
+                            await createHousehold(cred.user, name);
+                        }
+                    } catch (e) { await A.signOut(auth); throw e; }
+                    registering = false;
+                    await startSession(cred.user);
+                } catch (e) { alert(friendly(e)); }
+                finally { registering = false; setBusy('btn-register', false); }
+            };
+
+            DB.logout = () => A.signOut(auth);
+
+            // ---------- writes ----------
+            DB.saveChore = c => { if (ok()) return F.setDoc(hRef('chores', c.id), clean({ ...c, ts: c.ts || Date.now() }), { merge: true }).catch(onErr); };
+            DB.deleteChore = id => { if (ok()) return F.deleteDoc(hRef('chores', id)).catch(onErr); };
+            DB.saveHistory = (h, bump) => { if (ok()) return F.setDoc(hRef('history', h.id), clean({ ...h, ts: bump ? Date.now() : (h.ts || Date.now()) }), { merge: true }).catch(onErr); };
+            DB.deleteHistory = id => { if (ok()) return F.deleteDoc(hRef('history', id)).catch(onErr); };
+            DB.clearHistory = async () => {
+                if (!ok()) return;
+                try {
+                    const s = await F.getDocs(hCol('history'));
+                    const b = F.writeBatch(fs); s.docs.forEach(d => b.delete(d.ref)); await b.commit();
+                } catch (e) { onErr(e); }
+            };
+            DB.saveNotif = n => { if (ok()) return F.setDoc(hRef('notifications', n.id), clean({ ...n, ts: Date.now() })).catch(onErr); };
+            DB.markAllRead = async ids => {
+                if (!ok() || !ids.length) return;
+                try { const b = F.writeBatch(fs); ids.forEach(id => b.update(hRef('notifications', id), { read: true })); await b.commit(); }
+                catch (e) { onErr(e); }
+            };
+            DB.saveHouseholdName = name => { if (ok()) return F.updateDoc(F.doc(fs, 'households', hid), { name }).catch(onErr); };
+            DB.saveProfile = async p => {
+                if (!uid) return;
+                try {
+                    await F.updateDoc(F.doc(fs, 'users', uid), clean(p));
+                    if (p.name) {
+                        await F.updateDoc(F.doc(fs, 'households', hid, 'members', uid), { name: p.name });
+                        if (auth.currentUser) A.updateProfile(auth.currentUser, { displayName: p.name }).catch(() => {});
+                    }
+                } catch (e) { onErr(e); }
+            };
+
+            A.onAuthStateChanged(auth, async user => {
+                if (registering) return;
+                if (user) {
+                    try { await startSession(user); } catch (e) { onErr(e); alert(friendly(e)); }
+                } else {
+                    stop(); uid = hid = null;
+                    applyRemote('reset');
+                    const cur = activeScreen();
+                    if (cur !== 'screen-login' && cur !== 'screen-register') nav('login');
+                }
+            });
+
+            DB.ready = true;
+            console.log('[ChoreApp] Database connected.');
+        } catch (e) {
+            console.warn('[ChoreApp] DEMO MODE - database not active:', e.message);
+            try { showToast('Demo mode: database not connected'); } catch (_) {}
+        }
+    </script>
+
 </body>
 </html>
